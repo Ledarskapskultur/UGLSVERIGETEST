@@ -1,6 +1,6 @@
 import type { Kurs } from "@/data/kurser";
 import { guideRegion, type GuideRegion } from "./region";
-import { restidMin, restidText } from "./restid";
+import { restidMin } from "./restid";
 
 export type Nar = "snart" | "halvar" | "senare" | "vet-ej";
 export type Viktigast = "tid" | "pris" | "plats" | "handledare";
@@ -65,9 +65,8 @@ export function antalMatchande(kurser: Kurs[], u: Urval, idag = new Date()): num
   return kurser.filter((k) => k.status === "L" && inomTid(k, u.nar, idag) && (!u.fran || !u.restid || (restidMin(k, u.fran) ?? 0) <= u.restid)).length;
 }
 
-export function varfor(k: Kurs, u: Urval): string {
-  const r = restidText(restidMin(k, u.fran), u.fran);
-  return r ? `Tidigast lediga vecka, ${r}` : "Tidigast lediga vecka i ditt urval";
+export function varfor(_k: Kurs, u: Urval): string {
+  return u.fran && u.restid ? "Tidigaste lediga veckan inom din restid" : "Tidigaste lediga veckan i ditt urval";
 }
 
 export function initial(s: string): string {
