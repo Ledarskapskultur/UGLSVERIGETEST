@@ -167,7 +167,8 @@ function AllaVeckor({ kurser, start, onVald, vald, tillbaka }: { kurser: Kurs[];
           <li key={k.id} id={k.id} className="vrad">
             <KursgardMini kursgard={k.kursgard} />
             <span className="vrad__tid"><span>v. {k.vecka}</span><b>{k.start} - {k.slut}</b></span>
-            <span className="vrad__plats"><b>{k.kursgard}</b><span>{k.ort}</span></span>
+            <span className="vrad__plats"><b>{k.kursgard}</b></span>
+            <span className="vrad__ort">{k.ort}</span>
             <span className="vrad__pris"><b>{formatKr(k.totalpris)}</b><span>exkl. moms</span></span>
             <span className={`status${k.status === "F" ? " status--full" : ""}`}>{k.status === "L" ? "Lediga platser" : "Fullbokad"}</span>
             <button type="button" className="knapp knapp--mork knapp--sm" onClick={() => onVald(k)} aria-label={`Välj vecka ${k.vecka} på ${k.kursgard}`}>Välj</button>
