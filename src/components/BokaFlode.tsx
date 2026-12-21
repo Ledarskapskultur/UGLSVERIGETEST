@@ -5,6 +5,7 @@ import type { Kurs } from "@/data/kurser";
 import { formatKr, formatPeriod } from "@/data/kurser";
 import { Delning } from "./Delning";
 import { KursgardBild, KursgardInfo } from "./Kursgard";
+import { sparHandelse } from "@/lib/sparning";
 
 /** Reservation i ett steg: namn, mejl och mobil. Fakturauppgifter lämnas via länken i mejlet. */
 export function BokaFlode({ k }: { k: Kurs }) {
@@ -25,6 +26,7 @@ export function BokaFlode({ k }: { k: Kurs }) {
       });
       if (!r.ok) throw new Error();
       setKlar({ namn: d.namn ?? "", epost: d.epost ?? "" });
+      sparHandelse("reservation_skickad", { vecka: k.vecka, kursgard: k.kursgard });
     } catch { setFel(true); } finally { setSkickar(false); }
   }
 
@@ -75,7 +77,8 @@ export function BokaFlode({ k }: { k: Kurs }) {
         <KursgardInfo kursgard={k.kursgard} />
         <ul className="trygg trygg--lodrat">
           <li>Handledare certifierade av Försvarshögskolan</li>
-          <li>Inget betalas förrän platsen är bekräftad</li>
+          <li>Kostnadsfri reservation, inget betalas nu</li>
+          <li><Link href="/villkor" className="textlank">Avbokningsvillkor</Link></li>
           <li>Personlig kontakt före kursen</li>
         </ul>
         <Link href="/kurser" className="textlank" style={{ fontSize: 15 }}>Byt vecka</Link>

@@ -71,3 +71,11 @@ export function KursgardMini({ kursgard }: { kursgard: string }) {
     </span>
   );
 }
+
+/** Korta taggar som visar skillnaden mellan kursgårdar, t.ex. "Vid havet". */
+export function KursgardTaggar({ kursgard, max = 2, extra }: { kursgard: string; max?: number; extra?: string }) {
+  const a = anlaggningFor(kursgard);
+  const taggar = [...(extra ? [extra] : []), ...(a?.kannetecken ?? [])].slice(0, max + (extra ? 1 : 0));
+  if (!taggar.length) return null;
+  return <span className="taggar">{taggar.map((t) => <span key={t} className={`tagg${t === extra ? " tagg--pris" : ""}`}>{t}</span>)}</span>;
+}

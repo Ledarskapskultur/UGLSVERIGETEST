@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "@/components/Header";
@@ -45,7 +46,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="innehall">{children}</main>
         <Footer />
-      </body>
+      <Analytics />
+        </body>
     </html>
   );
 }

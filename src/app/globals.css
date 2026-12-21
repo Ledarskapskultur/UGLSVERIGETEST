@@ -483,3 +483,24 @@ h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
 .vkort .vrad { border: 0; border-radius: 10px; padding: 6px; }
 .vkort .vrad + .vrad { border-top: 1px solid var(--ink-15); border-radius: 0; }
 .vkort .vrad:hover { background: var(--sand); }
+
+/* Konverteringsstöd */
+.taggar { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.tagg { background: var(--tint); color: var(--ink); border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.tagg--pris { background: #E4EEE7; color: #1F4D30; }
+.vrad__plats { align-items: center; gap: 12px; }
+@media (max-width: 1100px) { .vrad__plats .taggar { display: none; } }
+.trygg--liten { font-size: 14px; gap: 6px; }
+.fkort--topp { border: 2px solid var(--ink); box-shadow: 0 8px 24px rgba(23,25,27,.08); }
+.fkort__badge { position: absolute; top: 12px; left: 12px; z-index: 1; background: var(--cta); color: var(--ink); font-weight: 800; font-size: 13px; padding: 5px 12px; border-radius: 999px; }
+.fkort { position: relative; }
+.fkort__chef { font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; color: var(--ink-70); }
+.hjalp { background: var(--dark); color: #D9DBDD; border-radius: 16px; padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
+.hjalp b { color: #fff; font-size: 18px; }
+.hjalp .knapp--kant { background: transparent; color: #fff; border-color: #fff; }
+.veckohopp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.veckohopp > span { font-size: 14px; font-weight: 600; color: var(--ink-50); margin-right: 4px; }
+.veckohopp button { border: 1px solid #C9C4BA; background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 14px; font-variant-numeric: tabular-nums; min-height: 36px; }
+.veckohopp button:hover { border-color: var(--ink); }
+.vkort { scroll-margin-top: 100px; }
+.vkort.is-markerad { outline: 3px solid var(--cta); }

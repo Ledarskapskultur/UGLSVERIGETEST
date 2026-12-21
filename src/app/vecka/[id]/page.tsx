@@ -10,6 +10,9 @@ import { courseLd, breadcrumbLd } from "@/lib/schema";
 import { absUrl } from "@/lib/site";
 import { KursgardBild, KursgardInfo } from "@/components/Kursgard";
 import { anlaggningFor } from "@/data/anlaggningar";
+import { Trygghet } from "@/components/Trygghet";
+import { chefMailto } from "@/lib/chef";
+import { KursgardTaggar } from "@/components/Kursgard";
 
 type P = { params: Promise<{ id: string }> };
 
@@ -40,6 +43,7 @@ export default async function Vecka({ params }: P) {
           <div>
             <span className="eyebrow">UGL vecka {k.vecka} · {formatPeriod(k.start, k.slut)}</span>
             <h1 className="rubrik" style={{ fontSize: "clamp(36px, 5vw, 60px)" }}>UGL på {anlaggningFor(k.kursgard)?.namn ?? k.kursgard}</h1>
+            <KursgardTaggar kursgard={k.kursgard} max={3} />
             <p className="ingress" style={{ marginTop: 0 }}>Fem dagar med internat i {k.ort}, 8 till 12 deltagare och två handledare certifierade av Försvarshögskolan.</p>
             <dl className="fakta" style={{ marginTop: 12 }}>
               <dt>Datum</dt><dd>{formatPeriod(k.start, k.slut)}</dd>
@@ -53,8 +57,10 @@ export default async function Vecka({ params }: P) {
               {k.status === "L"
                 ? <Link href={`/boka?kurs=${encodeURIComponent(k.id)}`} className="knapp knapp--mork">Reservera plats</Link>
                 : <Link href={`/kontakt?typ=bevaka&kurs=${encodeURIComponent(k.id)}`} className="knapp knapp--kant">Fullbokad: få besked om en plats blir ledig</Link>}
-              <Link href="/kurser" className="knapp knapp--kant">Jämför andra veckor</Link>
+              <a href={chefMailto(k, absUrl("").replace(/\/$/, ""))} className="knapp knapp--kant">Be din chef om godkännande</a>
             </div>
+            {k.status === "L" && <Trygghet />}
+            <p><Link href="/kurser" className="textlank">Jämför andra veckor</Link></p>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             <KursgardBild kursgard={k.kursgard} />
