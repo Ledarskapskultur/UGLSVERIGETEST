@@ -1,4 +1,4 @@
-import { anlaggningFor, godkandaBilder, kartlank } from "@/data/anlaggningar";
+import { anlaggningFor, godkandaBilder, kartlank, type AnlaggningsBild } from "@/data/anlaggningar";
 import { initial } from "@/lib/urval";
 
 /** Huvudbild för en kursgård. Visar platshållare tills en bild med tillstånd finns. */
@@ -13,7 +13,7 @@ export function KursgardBild({ kursgard, hojd, rund = true }: { kursgard: string
         <img src={bild.src} alt={bild.alt} loading="lazy" />
         {bild.exempel
           ? <figcaption className="bildplats__foto">Exempelbild</figcaption>
-          : bild.fotograf && <figcaption className="bildplats__foto">Foto: {bild.fotograf}</figcaption>}
+          : bild.fotograf && <Fotokredit b={bild} />}
       </figure>
     );
   }
@@ -33,6 +33,7 @@ export function KursgardInfo({ kursgard }: { kursgard: string }) {
             <figure key={b.src} className="bildplats">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={b.src} alt={b.alt} loading="lazy" />
+              {b.fotograf && <Fotokredit b={b} />}
             </figure>
           ))}
         </div>
@@ -46,5 +47,14 @@ export function KursgardInfo({ kursgard }: { kursgard: string }) {
         <a className="textlank" href={kartlank(a)} target="_blank" rel="noopener">Visa på karta</a>
       </p>
     </div>
+  );
+}
+
+function Fotokredit({ b }: { b: AnlaggningsBild }) {
+  return (
+    <figcaption className="bildplats__foto">
+      Foto: {b.kallaUrl ? <a href={b.kallaUrl} target="_blank" rel="noopener">{b.fotograf}</a> : b.fotograf}
+      {b.licens && <>, {b.licensUrl ? <a href={b.licensUrl} target="_blank" rel="noopener">{b.licens}</a> : b.licens}</>}
+    </figcaption>
   );
 }
