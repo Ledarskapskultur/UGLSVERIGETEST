@@ -444,3 +444,24 @@ h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
 .stegrad { padding: 0; list-style: none; margin: 0; }
 .bildplats__foto a { color: #fff; text-decoration: underline; }
 .kgard__galleri .bildplats__foto { font-size: 10px; right: 4px; bottom: 4px; max-width: calc(100% - 8px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Kompakt rad i listan med alla veckor: allt på en rad */
+.vlista { gap: 8px; }
+.vrad { flex-wrap: nowrap; gap: 20px; padding: 10px 16px 10px 10px; border-radius: 14px; }
+.vrad__bild { flex: 0 0 72px; height: 52px; font-size: 22px; border-radius: 8px; }
+.vrad__tid { flex: 0 0 150px; flex-direction: row; align-items: baseline; gap: 8px; white-space: nowrap; }
+.vrad__tid span { font-size: 13px; }
+.vrad__tid b { font-size: 17px; }
+.vrad__plats { flex: 1 1 auto; flex-direction: row; align-items: baseline; gap: 10px; white-space: nowrap; overflow: hidden; }
+.vrad__plats b { font-size: 18px; overflow: hidden; text-overflow: ellipsis; }
+.vrad__plats span { font-size: 15px; }
+.vrad__pris { flex: 0 0 auto; flex-direction: row; align-items: baseline; gap: 6px; white-space: nowrap; }
+.vrad__pris b { font-size: 17px; }
+.vrad__pris span { font-size: 13px; }
+.vrad .status { flex: 0 0 auto; white-space: nowrap; font-size: 13px; }
+.vrad .knapp--sm { padding: 10px 18px; min-height: 40px; }
+@media (max-width: 860px) {
+  .vrad { flex-wrap: wrap; gap: 6px 14px; }
+  .vrad__tid { flex: 1 1 auto; }
+  .vrad__plats { flex: 1 1 100%; order: 3; }
+}

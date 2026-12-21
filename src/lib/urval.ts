@@ -64,3 +64,11 @@ export function varfor(k: Kurs, u: Urval): string {
 export function initial(s: string): string {
   return s.replace(/^(Hotel|Hotell)\s+/i, "").charAt(0).toUpperCase();
 }
+
+const MAN_KORT = ["jan", "feb", "mars", "apr", "maj", "juni", "juli", "aug", "sep", "okt", "nov", "dec"];
+/** Kort datum för listrader, t.ex. "25 till 29 jan" eller "29 mars till 2 apr". */
+export function kortPeriod(start: string, slut: string): string {
+  const [, m1, d1] = start.split("-").map(Number);
+  const [, m2, d2] = slut.split("-").map(Number);
+  return m1 === m2 ? `${d1} till ${d2} ${MAN_KORT[m1 - 1]}` : `${d1} ${MAN_KORT[m1 - 1]} till ${d2} ${MAN_KORT[m2 - 1]}`;
+}
