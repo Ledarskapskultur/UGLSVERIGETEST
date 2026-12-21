@@ -238,7 +238,7 @@ export default function VadArUgl() {
               <p className="muted">Ett kort och öppet webinar online där du får veta mer om UGL och kan ställa dina frågor direkt till en handledare. 30 minuter, kostnadsfritt, och frågor kan ställas anonymt i chatten. Anmäl dig så får du datum för nästa tillfälle.</p>
             </div>
             <div className="card" style={{ background: "var(--white)" }}>
-              <Formular typ="webinar" knapp="Anmäl mig till webinar" not="Du får ett mejl med datum för nästa tillfälle." tack="Tack. Du får ett mejl så snart nästa webinar är inplanerat." kompakt />
+              <Formular typ="webinar" knapp="Anmäl mig till webinar" not="Du får ett mejl med datum för nästa tillfälle." tack="Tack. Du får ett mejl så snart nästa webinar är inplanerat. Har du valt UGL-brevet kommer det i början av nästa månad." kompakt />
             </div>
           </div>
         </div>

@@ -25,6 +25,7 @@ export function Formular({ typ, kurs, knapp, not, tack, kompakt }: Props) {
     const data: Record<string, string> = { typ };
     fd.forEach((v, k) => { data[k] = String(v); });
     if (kurs) { data.kursId = kurs.id; data.kurs = kurs.label; }
+    if (typ === "webinar" && data.vill_nyhetsbrev === "ja") { data.lista = "UGL-brevet"; data.samtycke = "ja"; }
     data.sida = typeof window !== "undefined" ? window.location.pathname : "";
     try {
       const r = await fetch("/api/kontakt", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
@@ -58,7 +59,14 @@ export function Formular({ typ, kurs, knapp, not, tack, kompakt }: Props) {
           {(typ === "foretag" || typ === "kommun") && (
             <div className="field"><label htmlFor={`${typ}-roll`}>Roll</label><input id={`${typ}-roll`} name="roll" /></div>
           )}
-          {typ === "omdome" && (
+          {typ === "webinar" && (
+        <label className="kryss" style={{ color: "var(--ink-70)" }}>
+          <input type="checkbox" name="vill_nyhetsbrev" value="ja" />
+          <span>Skicka mig också UGL-brevet med kommande kursveckor. Jag kan avsluta när jag vill.</span>
+        </label>
+      )}
+
+      {typ === "omdome" && (
             <div className="field"><label htmlFor={`${typ}-roll`}>Roll och organisation</label><input id={`${typ}-roll`} name="roll" placeholder="t.ex. Enhetschef, Region X" /></div>
           )}
         </div>
