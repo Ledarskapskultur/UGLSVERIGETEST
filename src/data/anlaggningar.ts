@@ -20,7 +20,16 @@ export type AnlaggningsBild = {
   tillstand: Tillstand;
   /** När tillståndet gavs, ÅÅÅÅ-MM-DD */
   datum?: string;
+  /** Illustration som bara visar hur det ser ut. Ska bort före lansering. */
+  exempel?: boolean;
 };
+
+/** Ritade exempelbilder för testgrenen. Ta bort när riktiga bilder finns. */
+const EXEMPEL: AnlaggningsBild[] = [
+  { src: "/anlaggningar/exempel/exterior.svg", alt: "Illustration av en kursgård vid vattnet", kalla: "Ritad exempelbild", tillstand: "ja", exempel: true },
+  { src: "/anlaggningar/exempel/kursrum.svg", alt: "Illustration av ett kursrum med stolar i ring", kalla: "Ritad exempelbild", tillstand: "ja", exempel: true },
+  { src: "/anlaggningar/exempel/matsal.svg", alt: "Illustration av en matsal med utsikt", kalla: "Ritad exempelbild", tillstand: "ja", exempel: true },
+];
 
 export type Anlaggning = {
   slug: string;
@@ -41,7 +50,7 @@ export type Anlaggning = {
 
 export const ANLAGGNINGAR: Anlaggning[] = [
   { slug: "lovik", kursdataNamn: "Lovik", namn: "Lovik", ort: "Lidingö", adress: "Loviksvägen 1, 181 90 Lidingö", webbplats: "https://www.lovik.se", miljo: "Hotell och kursgård på Lidingö med närhet till vatten och natur, en kort resa från Stockholms centrum.", kannetecken: ["Nära Stockholm", "Vid vattnet", "Internat"], bilder: [], bildforfragan: "ej-skickad" },
-  { slug: "skogshem-wijk", kursdataNamn: "Skogshem & Wijk", namn: "Skogshem & Wijk", ort: "Lidingö", adress: "Hustegavägen 1, 181 90 Lidingö", webbplats: "https://skogshem-wijk.com", miljo: "Två kursgårdar ritade av Anders Tengbom på Elfvikslandet, byggda för utbildning och omgivna av tallskog med utsikt över skärgården.", kannetecken: ["Byggd för kurser", "Havsutsikt", "Svanenmärkt"], bilder: [], bildforfragan: "ej-skickad" },
+  { slug: "skogshem-wijk", kursdataNamn: "Skogshem & Wijk", namn: "Skogshem & Wijk", ort: "Lidingö", adress: "Hustegavägen 1, 181 90 Lidingö", webbplats: "https://skogshem-wijk.com", miljo: "Två kursgårdar ritade av Anders Tengbom på Elfvikslandet, byggda för utbildning och omgivna av tallskog med utsikt över skärgården.", kannetecken: ["Byggd för kurser", "Havsutsikt", "Svanenmärkt"], bilder: EXEMPEL, bildforfragan: "ej-skickad" },
   { slug: "boson", kursdataNamn: "Bosön Mästarvillan", namn: "Bosön Mästarvillan", ort: "Lidingö", miljo: "Mästarvillan ligger på Bosön, idrottens kurs- och konferensanläggning på Lidingö, med vatten och natur runt om.", kannetecken: ["Idrottsmiljö", "Nära Stockholm", "Vid vattnet"], bilder: [], bildforfragan: "ej-skickad" },
   { slug: "hagastrand", kursdataNamn: "Hagastrand", namn: "Hagastrand", ort: "Solna", adress: "Frösundaviks allé 15, 169 03 Solna", webbplats: "https://www.marriott.com/en-us/hotels/storp-hagastrand-autograph-collection/overview", miljo: "Spahotell vid Brunnsviken intill Hagaparken, nyrenoverat och nära Stockholms innerstad.", kannetecken: ["Vid Brunnsviken", "Spa", "Nära stan"], bilder: [], bildforfragan: "ej-skickad", anteckning: "Del av Marriott (Autograph Collection). Fråga hotellet eller Marriotts mediabank." },
   { slug: "hotel-j", kursdataNamn: "Hotel J", namn: "Hotel J", ort: "Nacka Strand", adress: "Ellensviksvägen 1, Nacka Strand", miljo: "Hotell vid vattnet i Nacka Strand med båt till Stockholms centrum och skärgårdskänsla.", kannetecken: ["Vid vattnet", "Båt till stan"], bilder: [], bildforfragan: "ej-skickad", anteckning: "Del av Marriott (Design Hotels)." },

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+<rect width="1200" height="900" fill="#EFE7D6"/>
+<rect y="560" width="1200" height="340" fill="#C9A77A"/>
+<g fill="#FFFFFF"><rect x="120" y="120" width="260" height="320" rx="6"/><rect x="470" y="120" width="260" height="320" rx="6"/><rect x="820" y="120" width="260" height="320" rx="6"/></g>
+<g fill="#9DBFA0"><rect x="130" y="130" width="240" height="300"/><rect x="480" y="130" width="240" height="300"/><rect x="830" y="130" width="240" height="300"/></g>
+<g fill="#5E8063"><path d="M130 430 Q250 330 370 430Z"/><path d="M480 430 Q600 310 720 430Z"/><path d="M830 430 Q950 340 1070 430Z"/></g>
+<ellipse cx="600" cy="720" rx="360" ry="120" fill="#B8956A"/>
+<g fill="#17191B">
+<g transform="translate(600 720)">
+<rect x="-30" y="-150" width="60" height="70" rx="10"/><rect x="-30" y="80" width="60" height="70" rx="10"/>
+<rect x="-330" y="-35" width="60" height="70" rx="10"/><rect x="270" y="-35" width="60" height="70" rx="10"/>
+<rect x="-240" y="-125" width="60" height="70" rx="10"/><rect x="180" y="-125" width="60" height="70" rx="10"/>
+<rect x="-240" y="55" width="60" height="70" rx="10"/><rect x="180" y="55" width="60" height="70" rx="10"/>
+</g></g>
+<rect x="540" y="480" width="120" height="90" fill="#F6F3EC"/><rect x="595" y="570" width="10" height="70" fill="#3A3F44"/>
+</svg>

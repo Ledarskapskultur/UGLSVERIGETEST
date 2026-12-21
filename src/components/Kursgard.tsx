@@ -11,7 +11,9 @@ export function KursgardBild({ kursgard, hojd, rund = true }: { kursgard: string
       <figure className="bildplats" style={stil}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={bild.src} alt={bild.alt} loading="lazy" />
-        {bild.fotograf && <figcaption className="bildplats__foto">Foto: {bild.fotograf}</figcaption>}
+        {bild.exempel
+          ? <figcaption className="bildplats__foto">Exempelbild</figcaption>
+          : bild.fotograf && <figcaption className="bildplats__foto">Foto: {bild.fotograf}</figcaption>}
       </figure>
     );
   }
