@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Kurs } from "@/data/kurser";
 import { formatKr, formatPeriod } from "@/data/kurser";
 import { Delning } from "./Delning";
+import { KursgardBild, KursgardInfo } from "./Kursgard";
 
 const STEG = ["Deltagare", "Fakturering", "Klart"];
 
@@ -96,6 +97,7 @@ export function BokaFlode({ k }: { k: Kurs }) {
       </div>
 
       <aside className="bok__sida" aria-label="Din kursvecka">
+        <KursgardBild kursgard={k.kursgard} hojd={180} />
         <span className="kort__vecka">Vecka {k.vecka} · {formatPeriod(k.start, k.slut)}</span>
         <h2 style={{ fontSize: 28 }}>{k.kursgard}</h2>
         <span className="kort__ort">{k.ort}{k.handledare.length ? ` · ${k.handledare.join(" och ")}` : ""}</span>
@@ -104,6 +106,7 @@ export function BokaFlode({ k }: { k: Kurs }) {
           <dt>Kost och logi</dt><dd>{k.alltIngar ? "Ingår" : formatKr(k.logipris)}</dd>
           <dt className="t">Totalt exkl. moms</dt><dd className="t">{formatKr(k.totalpris)}</dd>
         </dl>
+        <KursgardInfo kursgard={k.kursgard} />
         <ul className="trygg trygg--lodrat">
           <li>Handledare certifierade av Försvarshögskolan</li>
           <li>Faktura efter bekräftelse</li>

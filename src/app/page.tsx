@@ -8,7 +8,9 @@ import { UglBrevet } from "@/components/UglBrevet";
 import { FAQ, VECKAN } from "@/data/innehall";
 import { kommande, formatKr, formatPeriod, UGL_KURSPRIS } from "@/data/kurser";
 import { GUIDE_REGIONER } from "@/lib/region";
-import { NAR_VAL, initial } from "@/lib/urval";
+import { NAR_VAL } from "@/lib/urval";
+import { KursgardBild } from "@/components/Kursgard";
+import { anlaggningFor } from "@/data/anlaggningar";
 import { courseLd } from "@/lib/schema";
 import { SITE, absUrl } from "@/lib/site";
 
@@ -97,8 +99,8 @@ export default function Start() {
           <div className="rutnat" style={{ marginTop: 32 }}>
             {gardar.map((k) => (
               <div key={k.kursgard} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                <div className="bildplats" aria-hidden="true">{initial(k.kursgard)}</div>
-                <b style={{ fontSize: 20 }}>{k.kursgard}</b>
+                <KursgardBild kursgard={k.kursgard} />
+                <b style={{ fontSize: 20 }}>{anlaggningFor(k.kursgard)?.namn ?? k.kursgard}</b>
                 <span className="kort__ort">{k.ort}</span>
               </div>
             ))}

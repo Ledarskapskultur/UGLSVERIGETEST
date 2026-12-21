@@ -8,7 +8,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { KURSER, kommande, formatKr, formatPeriod } from "@/data/kurser";
 import { courseLd, breadcrumbLd } from "@/lib/schema";
 import { absUrl } from "@/lib/site";
-import { initial } from "@/lib/urval";
+import { KursgardBild, KursgardInfo } from "@/components/Kursgard";
+import { anlaggningFor } from "@/data/anlaggningar";
 
 type P = { params: Promise<{ id: string }> };
 
@@ -38,7 +39,7 @@ export default async function Vecka({ params }: P) {
         <div className="wrap delad">
           <div>
             <span className="eyebrow">UGL vecka {k.vecka} · {formatPeriod(k.start, k.slut)}</span>
-            <h1 className="rubrik" style={{ fontSize: "clamp(36px, 5vw, 60px)" }}>UGL på {k.kursgard}</h1>
+            <h1 className="rubrik" style={{ fontSize: "clamp(36px, 5vw, 60px)" }}>UGL på {anlaggningFor(k.kursgard)?.namn ?? k.kursgard}</h1>
             <p className="ingress" style={{ marginTop: 0 }}>Fem dagar med internat i {k.ort}, 8 till 12 deltagare och två handledare certifierade av Försvarshögskolan.</p>
             <dl className="fakta" style={{ marginTop: 12 }}>
               <dt>Datum</dt><dd>{formatPeriod(k.start, k.slut)}</dd>
@@ -55,7 +56,10 @@ export default async function Vecka({ params }: P) {
               <Link href="/kurser" className="knapp knapp--kant">Jämför andra veckor</Link>
             </div>
           </div>
-          <div className="bildplats" aria-hidden="true">{initial(k.kursgard)}</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <KursgardBild kursgard={k.kursgard} />
+            <KursgardInfo kursgard={k.kursgard} />
+          </div>
         </div>
       </section>
       <section className="sek sek--papper">

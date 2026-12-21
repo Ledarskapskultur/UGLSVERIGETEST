@@ -7,6 +7,7 @@ import { GUIDE_REGIONER, guideRegion, regionNamn, type GuideRegion } from "@/lib
 import { NAR_VAL, VIKTIGAST_VAL, filtrera, initial, topp3, varfor, type Nar, type Urval, type Viktigast } from "@/lib/urval";
 import { Delning } from "./Delning";
 import { UglBrevet } from "./UglBrevet";
+import { KursgardBild, KursgardInfo } from "./Kursgard";
 
 type Props = { kurser: Kurs[]; start?: Urval };
 
@@ -105,7 +106,7 @@ export function KursGuide({ kurser, start }: Props) {
             <div className="forslag">
               {forslag.map((k) => (
                 <article key={k.id} className="fkort">
-                  <div className="bildplats" aria-hidden="true">{initial(k.kursgard)}</div>
+                  <KursgardBild kursgard={k.kursgard} hojd={150} rund={false} />
                   <div className="fkort__in">
                     <span className="fkort__varfor">{varfor(k, u)}</span>
                     <span className="kort__vecka">Vecka {k.vecka} · {formatPeriod(k.start, k.slut)}</span>
@@ -200,7 +201,8 @@ function VeckoPanel({ k, stang }: { k: Kurs; stang: () => void }) {
           </div>
           <button type="button" className="stang" onClick={stang} aria-label="Stäng">×</button>
         </div>
-        <div className="bildplats" aria-hidden="true">{initial(k.kursgard)}</div>
+        <KursgardBild kursgard={k.kursgard} />
+        <KursgardInfo kursgard={k.kursgard} />
         <dl className="fakta">
           <dt>Ort</dt><dd>{k.ort}</dd>
           <dt>Handledare</dt><dd>{k.handledare.length ? k.handledare.join(" och ") : "Meddelas senare"}</dd>

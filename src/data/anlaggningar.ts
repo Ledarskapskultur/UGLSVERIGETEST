@@ -1,0 +1,72 @@
+/**
+ * Anläggningsdatabas: kursgårdarna där UGL-veckorna hålls.
+ *
+ * Bilder visas på sajten först när `tillstand` är "ja". Lägg bildfilen i
+ * public/anlaggningar/<slug>/ och fyll i fotograf och källa. Kursdatan kopplas
+ * hit via fältet `kursdataNamn`, som måste stämma med kursgårdens namn i kurser.ts.
+ *
+ * Tänkt att flyttas till en riktig databas (t.ex. Supabase) med samma fält.
+ */
+
+export type Tillstand = "ja" | "begart" | "nej";
+
+export type AnlaggningsBild = {
+  /** Sökväg under /public, t.ex. /anlaggningar/lovik/utsikt.jpg */
+  src: string;
+  alt: string;
+  fotograf?: string;
+  /** Var bilden kommer ifrån: pressbank, mejl från anläggningen, egen bild */
+  kalla: string;
+  tillstand: Tillstand;
+  /** När tillståndet gavs, ÅÅÅÅ-MM-DD */
+  datum?: string;
+};
+
+export type Anlaggning = {
+  slug: string;
+  kursdataNamn: string;
+  namn: string;
+  ort: string;
+  adress?: string;
+  /** Endast kontrollerade adresser. Saknas den visas en kartlänk i stället. */
+  webbplats?: string;
+  /** Kort beskrivning med egna ord, en till två meningar */
+  miljo: string;
+  kannetecken: string[];
+  bilder: AnlaggningsBild[];
+  /** Status för förfrågan om bilder */
+  bildforfragan: "ej-skickad" | "skickad" | "klar";
+  anteckning?: string;
+};
+
+export const ANLAGGNINGAR: Anlaggning[] = [
+  { slug: "lovik", kursdataNamn: "Lovik", namn: "Lovik", ort: "Lidingö", adress: "Loviksvägen 1, 181 90 Lidingö", webbplats: "https://www.lovik.se", miljo: "Hotell och kursgård på Lidingö med närhet till vatten och natur, en kort resa från Stockholms centrum.", kannetecken: ["Nära Stockholm", "Vid vattnet", "Internat"], bilder: [], bildforfragan: "ej-skickad" },
+  { slug: "skogshem-wijk", kursdataNamn: "Skogshem & Wijk", namn: "Skogshem & Wijk", ort: "Lidingö", adress: "Hustegavägen 1, 181 90 Lidingö", webbplats: "https://skogshem-wijk.com", miljo: "Två kursgårdar ritade av Anders Tengbom på Elfvikslandet, byggda för utbildning och omgivna av tallskog med utsikt över skärgården.", kannetecken: ["Byggd för kurser", "Havsutsikt", "Svanenmärkt"], bilder: [], bildforfragan: "ej-skickad" },
+  { slug: "boson", kursdataNamn: "Bosön Mästarvillan", namn: "Bosön Mästarvillan", ort: "Lidingö", miljo: "Mästarvillan ligger på Bosön, idrottens kurs- och konferensanläggning på Lidingö, med vatten och natur runt om.", kannetecken: ["Idrottsmiljö", "Nära Stockholm", "Vid vattnet"], bilder: [], bildforfragan: "ej-skickad" },
+  { slug: "hagastrand", kursdataNamn: "Hagastrand", namn: "Hagastrand", ort: "Solna", adress: "Frösundaviks allé 15, 169 03 Solna", webbplats: "https://www.marriott.com/en-us/hotels/storp-hagastrand-autograph-collection/overview", miljo: "Spahotell vid Brunnsviken intill Hagaparken, nyrenoverat och nära Stockholms innerstad.", kannetecken: ["Vid Brunnsviken", "Spa", "Nära stan"], bilder: [], bildforfragan: "ej-skickad", anteckning: "Del av Marriott (Autograph Collection). Fråga hotellet eller Marriotts mediabank." },
+  { slug: "hotel-j", kursdataNamn: "Hotel J", namn: "Hotel J", ort: "Nacka Strand", adress: "Ellensviksvägen 1, Nacka Strand", miljo: "Hotell vid vattnet i Nacka Strand med båt till Stockholms centrum och skärgårdskänsla.", kannetecken: ["Vid vattnet", "Båt till stan"], bilder: [], bildforfragan: "ej-skickad", anteckning: "Del av Marriott (Design Hotels)." },
+  { slug: "lejondals-slott", kursdataNamn: "Lejondals Slott", namn: "Lejondals Slott", ort: "Bro", adress: "Lejondals allé 6, 197 34 Bro", webbplats: "https://www.lejondalsslott.se", miljo: "Slott från 1892 vid Lejondalssjön utanför Bro, omgivet av skog och orörd natur.", kannetecken: ["Slottsmiljö", "Vid sjön"], bilder: [], bildforfragan: "ej-skickad" },
+  { slug: "nasby-slott", kursdataNamn: "Näsby slott", namn: "Näsby slott", ort: "Täby", adress: "Djursholmsvägen 30, 183 52 Täby", webbplats: "https://www.nasbyslott.se", miljo: "Slott från 1600-talet vid Näsbyviken i Täby, med slottspark och 14 mötesrum.", kannetecken: ["Slottsmiljö", "Vid vattnet", "Svanenmärkt"], bilder: [], bildforfragan: "ej-skickad" },
+  { slug: "skevik", kursdataNamn: "Skevik", namn: "Skeviks gård", ort: "Värmdö", webbplats: "https://www.skevik.se", miljo: "Röda trähus vid havet på Värmdö, en skärgårdsgård med lugn miljö nära Gustavsberg.", kannetecken: ["Skärgård", "Vid havet"], bilder: [], bildforfragan: "ej-skickad" },
+  { slug: "fagelbro-sateri", kursdataNamn: "Fågelbro Säteri", namn: "Fågelbro Säteri", ort: "Värmdö", adress: "Fågelbrovägen 20, 139 60 Värmdö", miljo: "Historiskt säteri i Stockholms skärgård med spa, en dryg halvtimme från Stockholm.", kannetecken: ["Skärgård", "Spa", "Herrgårdsmiljö"], bilder: [], bildforfragan: "ej-skickad" },
+  { slug: "tyleback", kursdataNamn: "Tylebäck", namn: "Tylebäck Hotell & Konferens", ort: "Halmstad", adress: "Kungsvägen 1, 302 70 Halmstad", miljo: "Hotell i strandskogen mellan Tylösand och Frösakull, en kort promenad från havet.", kannetecken: ["Vid havet", "Strandskog", "Spa"], bilder: [], bildforfragan: "ej-skickad", anteckning: "Del av Best Western (BW Signature Collection)." },
+  { slug: "ringenas", kursdataNamn: "Ringenäs", namn: "Ringenäs Hotell & Konferens", ort: "Halmstad", adress: "Strandlida 469, 305 91 Halmstad", miljo: "Hotell vid Ringenäs golfbana nära Tylösand, med utsikt mot Kattegatt.", kannetecken: ["Vid havet", "Golf"], bilder: [], bildforfragan: "ej-skickad" },
+  { slug: "sundsgarden", kursdataNamn: "Sundsgården Hotell & Konferens", namn: "Sundsgården Hotell & Konferens", ort: "Helsingborg", adress: "Örbyvägen 10, 255 92 Helsingborg", miljo: "Kursgård vid Öresund söder om Helsingborg, med stranden nära och buss in till stan.", kannetecken: ["Vid havet", "Nära Helsingborg"], bilder: [], bildforfragan: "ej-skickad" },
+  { slug: "bykrogen", kursdataNamn: "Bykrogen", namn: "Bykrogen", ort: "Kristianstad", adress: "Arkelstorpsvägen 79, 291 94 Kristianstad", miljo: "Ombyggd stärkelsefabrik i Österslöv norr om Kristianstad, känd för sin mat, nära Råbelövssjön.", kannetecken: ["Lantlig miljö", "Mat i fokus"], bilder: [], bildforfragan: "ej-skickad" },
+  { slug: "gottskar", kursdataNamn: "Gottskär Hotell", namn: "Gottskär Hotell", ort: "Onsala", adress: "Landstormsvägen 31, 439 94 Onsala", miljo: "Familjedrivet hotell vid havet på Onsalahalvön, söder om Göteborg.", kannetecken: ["Vid havet", "Familjedrivet"], bilder: [], bildforfragan: "ej-skickad" },
+  { slug: "hallsnas", kursdataNamn: "Hällsnäs Hotell & Konferens", namn: "Hällsnäs Hotell & Konferens", ort: "Mölnlycke", adress: "Långenäs 150, 435 35 Mölnlycke", webbplats: "https://www.hallsnas.se", miljo: "Herrgård från tidigt 1900-tal vid Landvettersjön, en kvart från Göteborg.", kannetecken: ["Herrgårdsmiljö", "Vid sjön", "Nära flyget"], bilder: [], bildforfragan: "ej-skickad" },
+  { slug: "bjorkhaga", kursdataNamn: "Mullsjö", namn: "Björkhaga Hotell & Konferens", ort: "Mullsjö", adress: "Bosebygdsvägen 13, 565 31 Mullsjö", miljo: "Hotell i grönskan i Mullsjö med inomhuspool, nära tåget och en halvtimme från Jönköping.", kannetecken: ["Grönt läge", "Pool", "Nära tåget"], bilder: [], bildforfragan: "ej-skickad" },
+  { slug: "soraker", kursdataNamn: "Söråkers Herrgård", namn: "Söråkers Herrgård", ort: "Timrå", adress: "Rigstavägen 15, Söråker", miljo: "Herrgård med en av Norrlands vackraste parker, mellan Sundsvall och Härnösand och nära flygplatsen.", kannetecken: ["Herrgårdsmiljö", "Park", "Nära flyget"], bilder: [], bildforfragan: "ej-skickad" },
+];
+
+export function anlaggningFor(kursgard: string): Anlaggning | undefined {
+  return ANLAGGNINGAR.find((a) => a.kursdataNamn === kursgard);
+}
+
+export function godkandaBilder(a: Anlaggning | undefined): AnlaggningsBild[] {
+  return a ? a.bilder.filter((b) => b.tillstand === "ja") : [];
+}
+
+export function kartlank(a: Anlaggning): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${a.namn}, ${a.adress ?? a.ort}`)}`;
+}
