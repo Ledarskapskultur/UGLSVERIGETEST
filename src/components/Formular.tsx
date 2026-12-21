@@ -59,14 +59,7 @@ export function Formular({ typ, kurs, knapp, not, tack, kompakt }: Props) {
           {(typ === "foretag" || typ === "kommun") && (
             <div className="field"><label htmlFor={`${typ}-roll`}>Roll</label><input id={`${typ}-roll`} name="roll" /></div>
           )}
-          {typ === "webinar" && (
-        <label className="kryss" style={{ color: "var(--ink-70)" }}>
-          <input type="checkbox" name="vill_nyhetsbrev" value="ja" />
-          <span>Skicka mig också UGL-brevet med kommande kursveckor. Jag kan avsluta när jag vill.</span>
-        </label>
-      )}
-
-      {typ === "omdome" && (
+          {typ === "omdome" && (
             <div className="field"><label htmlFor={`${typ}-roll`}>Roll och organisation</label><input id={`${typ}-roll`} name="roll" placeholder="t.ex. Enhetschef, Region X" /></div>
           )}
         </div>
@@ -83,7 +76,7 @@ export function Formular({ typ, kurs, knapp, not, tack, kompakt }: Props) {
         <div className="field"><label htmlFor={`${typ}-org`}>Organisation</label><input id={`${typ}-org`} name="organisation" autoComplete="organization" /></div>
       )}
 
-      <div className={typ === "bevaka" ? "form__row" : "form__row"}>
+      <div className={typ === "webinar" ? "field" : "form__row"}>
         <div className="field"><label htmlFor={`${typ}-epost`}>E-post</label><input id={`${typ}-epost`} type="email" name="epost" autoComplete="email" required /></div>
         {beh && (
           <div className="field"><label htmlFor={`${typ}-tel`}>Mobil</label><input id={`${typ}-tel`} type="tel" name="telefon" autoComplete="tel" required={typ === "ring"} /></div>
@@ -95,6 +88,13 @@ export function Formular({ typ, kurs, knapp, not, tack, kompakt }: Props) {
           </div>
         )}
       </div>
+
+      {typ === "webinar" && (
+        <label className="kryss" style={{ color: "var(--ink-70)" }}>
+          <input type="checkbox" name="vill_nyhetsbrev" value="ja" />
+          <span>Skicka mig också UGL-brevet med kommande kursveckor. Jag kan avsluta när jag vill.</span>
+        </label>
+      )}
 
       {typ === "kommun" && (
         <div className="field"><label htmlFor="kommun-ort">Ort</label><input id="kommun-ort" name="ort" required /></div>
