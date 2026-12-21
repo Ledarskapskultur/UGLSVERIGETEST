@@ -166,14 +166,21 @@ function AllaVeckor({ kurser, start, onVald, vald, tillbaka }: { kurser: Kurs[];
   const [region, setRegion] = useState<GuideRegion | "alla">(start.region ?? "alla");
   const [nar, setNar] = useState<Nar>(start.nar ?? "vet-ej");
   const [baraLediga, setBaraLediga] = useState(true);
-  const [visaManader, setVisaManader] = useState(3);
+  const [sida, setSida] = useState(0);
+  const [kgSida, setKgSida] = useState<Record<string, number>>({});
+  useEffect(() => { setSida(0); setKgSida({}); }, [region, nar, baraLediga]);
   const lista = filtrera(kurser, { region, nar }).filter((k) => !baraLediga || k.status === "L");
-  const veckor = gruppera(lista, (k) => k.start);
-  const manader = gruppera(veckor, ([start]) => manadNamn(start));
+  const rt = (k: Kurs) => restidMin(k, start.fran) ?? 0;
+  const veckor = gruppera(lista, (k) => k.start).map(([s0, ks]) => [s0, [...ks].sort((a, b) => rt(a) - rt(b) || a.totalpris - b.totalpris)] as [string, Kurs[]]);
+  const antalSidor = Math.max(1, Math.ceil(veckor.length / PER_SIDA));
+  const aktuellSida = Math.min(sida, antalSidor - 1);
+  const synliga = veckor.slice(aktuellSida * PER_SIDA, aktuellSida * PER_SIDA + PER_SIDA);
+  const manader = gruppera(synliga, ([start]) => manadNamn(start));
   const [markerad, setMarkerad] = useState<string | null>(null);
+  const topp = () => setTimeout(() => document.querySelector(".veckohopp, .mgrupp")?.scrollIntoView({ behavior: "smooth", block: "start" }), 30);
   function hoppa(start: string) {
-    const idx = manader.findIndex(([, v]) => v.some(([s]) => s === start));
-    if (idx >= visaManader) setVisaManader(idx + 1);
+    const idx = veckor.findIndex(([s0]) => s0 === start);
+    if (idx >= 0) setSida(Math.floor(idx / PER_SIDA));
     setMarkerad(start);
     sparHandelse("hoppa_vecka", { start });
     setTimeout(() => document.getElementById(`vecka-${start}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
@@ -200,21 +207,26 @@ function AllaVeckor({ kurser, start, onVald, vald, tillbaka }: { kurser: Kurs[];
           {veckor.map(([start, ks]) => <button key={start} type="button" onClick={() => hoppa(start)} title={`${ks[0].start} - ${ks[0].slut}`}>v. {ks[0].vecka}</button>)}
         </nav>
       )}
-      {manader.slice(0, visaManader).map(([man, vlist]) => (
+      {manader.map(([man, vlist]) => (
         <section key={man} className="mgrupp" aria-label={man}>
           <h3 className="mgrupp__rubrik">{man}</h3>
-          {vlist.map(([start, ks]) => (
+          {vlist.map(([start, allaKs]) => {
+            const kgs = kgSida[start] ?? 0;
+            const ks = allaKs.slice(kgs * PER_SIDA, kgs * PER_SIDA + PER_SIDA);
+            const flerKg = allaKs.length > PER_SIDA;
+            const nastaKg = (kgs + 1) * PER_SIDA < allaKs.length ? kgs + 1 : 0;
+            return (
             <article key={start} id={`vecka-${start}`} className={`vkort${markerad === start ? " is-markerad" : ""}`}>
               <header className="vkort__topp">
                 <span className="vkort__v">Vecka {ks[0].vecka}</span>
                 <b className="vkort__datum">{ks[0].start} - {ks[0].slut}</b>
-                <span className="vkort__antal">{ks.length === 1 ? "1 kursgård" : `${ks.length} kursgårdar`}</span>
+                <span className="vkort__antal">{allaKs.length === 1 ? "1 kursgård" : `${allaKs.length} kursgårdar`}</span>
               </header>
               <ul className="vlista">
                 {ks.map((k) => (
                   <li key={k.id} id={k.id} className="vrad">
                     <KursgardMini kursgard={k.kursgard} />
-                    <span className="vrad__plats"><b>{k.kursgard}</b><KursgardTaggar kursgard={k.kursgard} max={1} extra={ks.length > 1 && k.totalpris === Math.min(...ks.map((x) => x.totalpris)) && ks.some((x) => x.totalpris !== k.totalpris) ? "Lägst pris" : undefined} /></span>
+                    <span className="vrad__plats"><b>{k.kursgard}</b><KursgardTaggar kursgard={k.kursgard} max={1} extra={allaKs.length > 1 && k.totalpris === Math.min(...allaKs.map((x) => x.totalpris)) && allaKs.some((x) => x.totalpris !== k.totalpris) ? "Lägst pris" : undefined} /></span>
                     <span className="vrad__ort">{k.ort}</span>
                     <span className="vrad__pris"><b>{formatKr(k.totalpris)}</b><span>exkl. moms</span></span>
                     <span className={`status${k.status === "F" ? " status--full" : ""}`}>{k.status === "L" ? "Lediga platser" : "Fullbokad"}</span>
@@ -223,12 +235,22 @@ function AllaVeckor({ kurser, start, onVald, vald, tillbaka }: { kurser: Kurs[];
                   </li>
                 ))}
               </ul>
+              {flerKg && (
+                <button type="button" className="vkort__fler" onClick={() => { setKgSida((x) => ({ ...x, [start]: nastaKg })); sparHandelse("fler_kursgardar", { start }); }}>
+                  {nastaKg === 0 ? "Visa de första igen" : `Visa fler kursgårdar den här veckan (${Math.min(PER_SIDA, allaKs.length - nastaKg * PER_SIDA)} till)`}
+                </button>
+              )}
             </article>
-          ))}
+            );
+          })}
         </section>
       ))}
-      {manader.length > visaManader && (
-        <button type="button" className="knapp knapp--kant" style={{ alignSelf: "center" }} onClick={() => setVisaManader(visaManader + 3)}>Visa fler månader</button>
+      {antalSidor > 1 && (
+        <nav className="sidbyte" aria-label="Fler veckor">
+          <button type="button" className="knapp knapp--kant knapp--sm" disabled={aktuellSida === 0} onClick={() => { setSida(aktuellSida - 1); topp(); }}>Tidigare veckor</button>
+          <span>Vecka {synliga[0]?.[1][0].vecka} till {synliga[synliga.length - 1]?.[1][0].vecka} · visar {synliga.length} av {veckor.length} veckor</span>
+          <button type="button" className="knapp knapp--mork knapp--sm" disabled={aktuellSida >= antalSidor - 1} onClick={() => { setSida(aktuellSida + 1); topp(); sparHandelse("fler_veckor", { sida: aktuellSida + 1 }); }}>Visa 3 senare veckor</button>
+        </nav>
       )}
       <div className="vitkort">
         <div><span className="eyebrow">Bevaka</span><h3 className="h3" style={{ fontSize: 24, marginTop: 6 }}>Få mejl när nya veckor släpps</h3><p style={{ color: "var(--ink-70)", fontSize: 16, marginTop: 4 }}>Hittar du ingen vecka som passar nu? Vi hör av oss när nya datum kommer upp.</p></div>
@@ -292,6 +314,7 @@ function VeckoPanel({ k, fran, stang }: { k: Kurs; fran?: string; stang: () => v
   );
 }
 
+const PER_SIDA = 3;
 const MANADER = ["Januari", "Februari", "Mars", "April", "Maj", "Juni", "Juli", "Augusti", "September", "Oktober", "November", "December"];
 function manadNamn(iso: string) { const [y, m] = iso.split("-").map(Number); return `${MANADER[m - 1]} ${y}`; }
 function gruppera<T>(arr: T[], nyckel: (x: T) => string): [string, T[]][] {

@@ -530,3 +530,8 @@ h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
 .restid { font-size: 14px; color: var(--accent-2); font-weight: 600; }
 .ort-val { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .ort-val select { padding: 12px 14px; border: 1px solid #C9C4BA; border-radius: 12px; font-size: 17px; font-weight: 600; background: #fff; min-width: 220px; }
+.vkort__fler { align-self: flex-start; background: none; border: 0; padding: 8px 6px; font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; color: var(--ink); cursor: pointer; min-height: 40px; }
+.sidbyte { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: #fff; border: 1px solid var(--ink-15); border-radius: 16px; padding: 12px 14px; }
+.sidbyte span { font-size: 14px; color: var(--ink-50); }
+.sidbyte button:disabled { opacity: .35; cursor: default; transform: none; }
+.veckohopp, .mgrupp { scroll-margin-top: 100px; }
