@@ -1,161 +1,160 @@
-export const revalidate = 86400; // bygg om dagligen så att passerade veckor försvinner
+export const revalidate = 86400;
 
+import type { Metadata } from "next";
 import Link from "next/link";
-import { KursLista } from "@/components/KursLista";
-import { Formular } from "@/components/Formular";
 import { JsonLd } from "@/components/JsonLd";
-import { kommande, ORTER, formatDatum } from "@/data/kurser";
-import { FAQ, MALGRUPP } from "@/data/innehall";
-import { INLAGG } from "@/data/blogg";
-import { SITE } from "@/lib/site";
+import { Delning } from "@/components/Delning";
+import { UglBrevet } from "@/components/UglBrevet";
+import { FAQ, VECKAN } from "@/data/innehall";
+import { kommande, formatKr, formatPeriod, UGL_KURSPRIS } from "@/data/kurser";
+import { GUIDE_REGIONER } from "@/lib/region";
+import { NAR_VAL, initial } from "@/lib/urval";
+import { courseLd } from "@/lib/schema";
+import { SITE, absUrl } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: { absolute: "UGL-kurs 2027: alla öppna kursveckor i Sverige | UGL Sverige" },
+  description: "Hitta och boka UGL, Utveckling av grupp och ledare. Öppna kursveckor 2027 på kursgårdar i hela Sverige, med handledare certifierade av Försvarshögskolan.",
+  alternates: { canonical: "/" },
+  openGraph: { title: "UGL-kurs 2027: alla öppna kursveckor i Sverige", description: "Jämför datum, kursgårdar och priser och boka din UGL-vecka.", url: absUrl("/") },
+};
 
 export default function Start() {
-  const kurser = kommande().filter((k) => k.status === "L").slice(0, 5);
-  const faq = FAQ.slice(0, 5);
+  const alla = kommande();
+  const narmast = alla.filter((k) => k.status === "L").slice(0, 3);
+  const gardar = [...new Map(alla.map((k) => [k.kursgard, k])).values()].slice(0, 4);
+  const faq = FAQ.slice(0, 6);
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
-  const webLd = { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url, inLanguage: "sv-SE", publisher: { "@id": SITE.url + "/#organization" } };
+  const webLd = { "@context": "https://schema.org", "@type": "WebSite", "@id": SITE.url + "/#website", name: SITE.name, url: SITE.url, inLanguage: "sv-SE", publisher: { "@id": SITE.url + "/#organization" } };
 
   return (
     <>
       <JsonLd data={webLd} />
       <JsonLd data={faqLd} />
+      <JsonLd data={courseLd(alla.slice(0, 30), absUrl("/kurser"))} />
 
-      <section className="hero" aria-labelledby="hero-rubrik">
-        <div className="hero__inner">
-          <h1 id="hero-rubrik" className="h1">Utveckling av grupp och <em className="accent">ledare</em></h1>
-          <p className="lead">Sveriges mest använda ledarskapsutbildning. Alla öppna UGL-kurser i landet, samlade på ett ställe.</p>
-          <div className="hero__actions">
-            <Link href="/kurser" className="btn btn--accent">Kursdatum och bokning</Link>
-            <Link href="/vad-ar-ugl" className="btn btn--light">Vad är UGL?</Link>
-          </div>
+      <section className="hero2" aria-labelledby="hero-rubrik">
+        <div className="wrap hero2__in">
+          <span className="eyebrow">UGL · Utveckling av grupp och ledare</span>
+          <h1 id="hero-rubrik">Effektivt ledarskap märks i dina beteenden. Inte i dina avsikter.</h1>
+          <p className="ingress">Alla öppna UGL-veckor i Sverige på ett ställe. Svara på två frågor så visar vi de veckor som passar dig.</p>
+          <form className="sok" action="/kurser" method="get">
+            <div className="sok__falt"><label htmlFor="h-var">Var</label>
+              <select id="h-var" name="region" defaultValue="alla"><option value="alla">Hela Sverige</option>{GUIDE_REGIONER.map((r) => <option key={r.id} value={r.id}>{r.namn}</option>)}</select></div>
+            <div className="sok__falt"><label htmlFor="h-nar">När</label>
+              <select id="h-nar" name="nar" defaultValue="vet-ej">{NAR_VAL.map((n) => <option key={n.id} value={n.id}>{n.id === "vet-ej" ? "Alla datum" : n.namn}</option>)}</select></div>
+            <button className="knapp knapp--gul" type="submit">Hitta min vecka</button>
+          </form>
+          <p className="hero2__fakta">{alla.length} kursveckor · {new Set(alla.map((k) => k.kursgard)).size} kursgårdar · kursavgift från {formatKr(UGL_KURSPRIS)} exkl. moms</p>
         </div>
       </section>
 
-      {/* Tre ingångar: TOFU, MOFU, BOFU */}
-      <section className="section">
-        <div className="container">
-          <div className="grid grid-3">
-            <Link href="/vad-ar-ugl" className="card" style={{ display: "block" }}>
-              <span className="card__n">Nyfiken</span>
-              <span className="h3" style={{ display: "block", marginBottom: 8 }}>Vad är UGL?</span>
-              <span className="muted" style={{ fontSize: "0.9375rem" }}>En vecka där du lär dig hur grupper fungerar genom att vara i en. Så fungerar det, vad veckan ger och för vem den passar.</span>
-            </Link>
-            <Link href="/forskning" className="card" style={{ display: "block" }}>
-              <span className="card__n">Skeptisk</span>
-              <span className="h3" style={{ display: "block", marginBottom: 8 }}>Vad säger forskningen?</span>
-              <span className="muted" style={{ fontSize: "0.9375rem" }}>Karolinska Institutet och Försvarshögskolan har följt deltagare i upp till två år. Här är vad de såg.</span>
-            </Link>
-            <Link href="/kurser" className="card card--dark" style={{ display: "block" }}>
-              <span className="card__n">Redo</span>
-              <span className="h3" style={{ display: "block", marginBottom: 8 }}>Kursdatum och bokning</span>
-              <span className="muted" style={{ fontSize: "0.9375rem" }}>{kommande().length} kursveckor på kursgårdar över hela landet. Jämför datum, kursgård och pris, boka eller anmäl intresse.</span>
-            </Link>
-          </div>
-        </div>
+      <section className="sek--vit" style={{ paddingBlock: 28 }} aria-label="Därför UGL Sverige">
+        <ul className="wrap trygg">
+          <li>Handledare certifierade av Försvarshögskolan</li>
+          <li>Alla kursgårdar och datum på ett ställe</li>
+          <li>Faktura efter bekräftad plats</li>
+          <li>Personlig kontakt före kursen</li>
+        </ul>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }} id="kort-om-ugl">
-        <div className="container split">
-          <div>
-            <span className="eyebrow">Kort om UGL</span>
-            <h2 className="h2">En vecka som <em className="accent">förändrar hur du ser på grupper.</em></h2>
+      <section className="sek sek--papper" aria-labelledby="narmast">
+        <div className="wrap">
+          <div className="sek__topp">
+            <div><span className="eyebrow">Närmast i tiden</span><h2 id="narmast" className="rubrik">Lediga platser de kommande veckorna</h2></div>
+            <Link href="/kurser" className="knapp knapp--kant knapp--sm">Alla kursveckor</Link>
           </div>
-          <div className="prose">
-            <p className="lead">UGL, Utveckling av grupp och ledare, är ingen föreläsning. Du bor på kursgård med en liten grupp människor du inte känner och lär dig av det som händer mellan er, med stöd av två handledare certifierade av Försvarshögskolan.</p>
-            <div className="grid grid-4 mt-2">
-              <div className="card kpi" style={{ padding: 16 }}><div className="kpi__label">Tid</div><div className="kpi__value" style={{ fontSize: "2rem" }}>5</div><div className="kpi__label">dagar</div></div>
-              <div className="card kpi" style={{ padding: 16 }}><div className="kpi__label">Gruppen</div><div className="kpi__value" style={{ fontSize: "2rem" }}>8–12</div><div className="kpi__label">deltagare</div></div>
-              <div className="card kpi" style={{ padding: 16 }}><div className="kpi__label">Stödet</div><div className="kpi__value" style={{ fontSize: "2rem" }}>2</div><div className="kpi__label">handledare</div></div>
-              <div className="card kpi" style={{ padding: 16 }}><div className="kpi__label">Grunden</div><div className="kpi__value" style={{ fontSize: "2rem" }}>1981</div><div className="kpi__label">sedan</div></div>
-            </div>
-            <p className="mt-2"><Link href="/vad-ar-ugl" className="btn btn--ghost btn--sm">Läs mer om UGL</Link></p>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" style={{ paddingTop: 0 }} id="malgrupp">
-        <div className="container">
-          <span className="eyebrow">Passar det mig?</span>
-          <h2 className="h2">Du behöver inte <em className="accent">vara chef.</em></h2>
-          <div className="grid grid-3 mt-1">
-            {MALGRUPP.map((m, i) => (
-              <article key={m.n} className={`card${i === 1 ? " card--dark" : ""}`}>
-                <span className="card__n">{m.n} · {m.tag}</span>
-                <h3 className="h3">{m.titel}</h3>
-                <p className="muted">{m.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" style={{ paddingTop: 0 }} id="kursdatum">
-        <div className="container">
-          <div className="panel">
-            <span className="eyebrow">Kommande kursveckor</span>
-            <h2 className="h2">Närmast <em className="accent">i tiden.</em></h2>
-            <KursLista kurser={kurser} initialt={5} />
-            <div className="mt-2" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <Link href="/kurser" className="btn">Alla kursdatum och priser</Link>
-              <Link href="/ugl" className="btn btn--ghost">Välj kursort</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" style={{ paddingTop: 0 }} id="kursorter">
-        <div className="container">
-          <span className="eyebrow">Kursorter</span>
-          <h2 className="h2">UGL nära <em className="accent">dig.</em></h2>
-          <div className="grid grid-4 mt-1">
-            {ORTER.map((o) => (
-              <Link key={o.slug} href={`/ugl/${o.slug}`} className="card" style={{ display: "block", padding: 16 }}>
-                <span className="card__n">{o.region}</span>
-                <span className="h3" style={{ fontSize: "1.125rem" }}>UGL i {o.namn}</span>
+          <div className="rutnat">
+            {narmast.map((k) => (
+              <Link key={k.id} href={`/vecka/${k.id}`} className="kort">
+                <span className="kort__vecka">Vecka {k.vecka} · {formatPeriod(k.start, k.slut)}</span>
+                <span className="kort__namn">{k.kursgard}</span>
+                <span className="kort__ort">{k.ort}</span>
+                <span className="kort__pris"><b>{formatKr(k.totalpris)}</b><span>exkl. moms, {k.alltIngar ? "kost och logi ingår" : `varav kost och logi ${formatKr(k.logipris)}`}</span></span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }} id="blogg">
-        <div className="container">
-          <span className="eyebrow">Från bloggen</span>
-          <h2 className="h2">Det folk undrar <em className="accent">innan de går.</em></h2>
-          <div className="grid grid-3 mt-1">
-            {INLAGG.slice(0, 3).map((i) => (
-              <article key={i.slug} className="card">
-                <span className="card__n">{formatDatum(i.datum)}</span>
-                <h3 className="h3"><Link href={`/blogg/${i.slug}`}>{i.titel}</Link></h3>
-                <p className="muted" style={{ fontSize: "0.9375rem" }}>{i.ingress}</p>
-              </article>
+      <section className="sek sek--vit" aria-labelledby="upplagg">
+        <div className="wrap">
+          <span className="eyebrow">Upplägget</span>
+          <h2 id="upplagg" className="rubrik">Fem dagar som förändrar hur du fungerar i grupp</h2>
+          <p className="ingress">UGL är Försvarshögskolans kurs i grupputveckling och ledarskap. Den har getts sedan 1981 och är en av Sveriges mest använda ledarskapsutbildningar.</p>
+          <div className="rutnat" style={{ marginTop: 32 }}>
+            {VECKAN.map((v) => <div key={v.titel} className="ruta"><span className="kort__vecka">{v.n}</span><h3>{v.titel}</h3><p>{v.text}</p></div>)}
+          </div>
+          <p style={{ marginTop: 24 }}><Link href="/vad-ar-ugl" className="textlank">Läs mer om vad UGL är</Link></p>
+        </div>
+      </section>
+
+      <section className="sek sek--sand" aria-labelledby="gardar">
+        <div className="wrap">
+          <span className="eyebrow">Kursgårdarna</span>
+          <h2 id="gardar" className="rubrik">Du bor på kursgården hela veckan</h2>
+          <p className="ingress">Alla måltider och boende ingår. Välj miljö efter vad som passar dig: skärgård, slott, kust eller skog.</p>
+          <div className="rutnat" style={{ marginTop: 32 }}>
+            {gardar.map((k) => (
+              <div key={k.kursgard} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                <div className="bildplats" aria-hidden="true">{initial(k.kursgard)}</div>
+                <b style={{ fontSize: 20 }}>{k.kursgard}</b>
+                <span className="kort__ort">{k.ort}</span>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }} id="nyhetsbrev">
-        <div className="container">
-          <div className="panel panel--dark split">
-            <div>
-              <span className="eyebrow">Nyhetsbrev</span>
-              <h2 className="h2">Insikter om UGL, och kursveckor <em className="accent">som passar.</em></h2>
-              <p className="muted">Några gånger per år, inte varje vecka. Kursveckor i vald del av landet. Avsluta när som helst.</p>
-            </div>
-            <div className="card"><Formular typ="nyhetsbrev" knapp="Anmäl mig" not="Adressen används bara till detta och lämnas inte vidare." tack="Tack. Du är anmäld, och första brevet kommer när det finns något att berätta." /></div>
+      <section className="sek sek--papper" aria-labelledby="sa-bokar">
+        <div className="wrap">
+          <span className="eyebrow">Så bokar du</span>
+          <h2 id="sa-bokar" className="rubrik" style={{ marginBottom: 32 }}>Tre steg till din plats</h2>
+          <ol className="steg">
+            <li><span>01</span><b>Hitta din vecka</b><p>Svara på tre frågor eller bläddra bland alla veckor.</p></li>
+            <li><span>02</span><b>Stäm av med chefen</b><p>Skicka ett färdigt mejl med datum, pris och länk.</p></li>
+            <li><span>03</span><b>Boka och få bekräftelse</b><p>Fakturauppgifterna kan du lämna senare. Vi bekräftar inom en arbetsdag.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section className="sek sek--vit" aria-labelledby="org">
+        <div className="wrap delad" style={{ alignItems: "center" }}>
+          <div><span className="eyebrow">För organisationer</span><h2 id="org" className="rubrik">Ska flera medarbetare gå UGL?</h2><p className="ingress" style={{ marginTop: 0 }}>Vi sprider era deltagare på olika veckor, samlar fakturorna och håller koll på vem som har gått.</p></div>
+          <div><Link href="/for-organisationer" className="knapp knapp--mork">Boka för flera</Link></div>
+        </div>
+      </section>
+
+      <section className="sek sek--papper" aria-labelledby="dela">
+        <div className="wrap delad" style={{ alignItems: "center" }}>
+          <div><span className="eyebrow">Dela</span><h2 id="dela" className="rubrik">Känner du någon som vill gå UGL?</h2><p className="ingress" style={{ marginTop: 0 }}>Dela kursveckorna med en kollega, din chef eller ditt nätverk.</p></div>
+          <Delning path="/kurser" plats="startsidan" text="Alla öppna UGL-veckor i Sverige på ett ställe." />
+        </div>
+      </section>
+
+      <section className="sek sek--sand" aria-labelledby="brevet">
+        <div className="wrap delad">
+          <div><span className="eyebrow">UGL-brevet</span><h2 id="brevet" className="rubrik">Nya kursveckor direkt i mejlen</h2><p className="ingress" style={{ marginTop: 0 }}>En gång i månaden: kommande veckor där du vill gå och lediga platser som dykt upp.</p></div>
+          <div className="vitkort"><UglBrevet id="start-nl" /></div>
+        </div>
+      </section>
+
+      <section className="sek sek--papper" aria-labelledby="fragor">
+        <div className="wrap fragor">
+          <h2 id="fragor">Vanliga frågor om UGL</h2>
+          <div className="fragor__lista">
+            {faq.map((f) => <div key={f.q}><h3>{f.q}</h3><p>{f.a}</p></div>)}
+            <p style={{ paddingTop: 18 }}><Link href="/fragor-och-svar" className="textlank">Alla frågor och svar</Link></p>
           </div>
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }} id="fragor">
-        <div className="container split">
-          <div>
-            <span className="eyebrow">Vanliga frågor</span>
-            <h2 className="h2">Frågor <em className="accent">och svar.</em></h2>
-            <p className="muted"><Link href="/fragor-och-svar">Alla frågor och svar</Link>, eller skriv till <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
-          </div>
-          <div className="faq">
-            {faq.map((f) => <details key={f.q}><summary>{f.q}</summary><div className="answer">{f.a}</div></details>)}
+      <section className="sek sek--mork" aria-labelledby="ring">
+        <div className="wrap delad" style={{ alignItems: "center" }}>
+          <div><span className="eyebrow">Hellre prata?</span><h2 id="ring" className="rubrik">Vi ringer upp dig</h2><p className="ingress" style={{ marginTop: 0 }}>Lämna ditt nummer så hör vi av oss inom en arbetsdag och hjälper dig välja vecka.</p></div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+            <Link href="/kontakt" className="knapp knapp--gul">Bli uppringd</Link>
+            <a href={`tel:${SITE.phoneIntl}`} className="knapp knapp--kant">{SITE.phone}</a>
           </div>
         </div>
       </section>

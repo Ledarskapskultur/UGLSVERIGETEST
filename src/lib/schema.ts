@@ -21,7 +21,7 @@ export function courseLd(kurser: Kurs[], url: string) {
       endDate: k.slut,
       location: { "@type": "Place", name: k.kursgard, address: { "@type": "PostalAddress", addressLocality: k.ort.replace(", Stockholm", ""), addressCountry: "SE" } },
       instructor: k.handledare.map((h) => ({ "@type": "Person", name: h })),
-      offers: { "@type": "Offer", price: k.totalpris, priceCurrency: "SEK", availability: k.status === "L" ? "https://schema.org/InStock" : "https://schema.org/SoldOut", url: absUrl(`/kurser#${k.id}`), validFrom: "2026-01-01" },
+      offers: { "@type": "Offer", price: k.totalpris, priceCurrency: "SEK", availability: k.status === "L" ? "https://schema.org/InStock" : "https://schema.org/SoldOut", url: absUrl(`/vecka/${k.id}`), validFrom: "2026-01-01" },
     })),
   };
 }

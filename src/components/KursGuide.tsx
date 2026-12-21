@@ -1,0 +1,231 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import type { Kurs } from "@/data/kurser";
+import { formatKr, formatPeriod } from "@/data/kurser";
+import { GUIDE_REGIONER, guideRegion, regionNamn, type GuideRegion } from "@/lib/region";
+import { NAR_VAL, VIKTIGAST_VAL, filtrera, initial, topp3, varfor, type Nar, type Urval, type Viktigast } from "@/lib/urval";
+import { Delning } from "./Delning";
+import { UglBrevet } from "./UglBrevet";
+
+type Props = { kurser: Kurs[]; start?: Urval };
+
+function prisText(k: Kurs) {
+  return k.alltIngar ? "Kost och logi ingår" : `varav kost och logi ${formatKr(k.logipris)}`;
+}
+
+export function KursGuide({ kurser, start }: Props) {
+  const [u, setU] = useState<Urval>(start ?? {});
+  const [steg, setSteg] = useState<1 | 2 | 3 | 4>(start?.region && start?.nar ? (start.viktigast ? 4 : 3) : start?.region ? 2 : 1);
+  const [visaAlla, setVisaAlla] = useState(false);
+  const [plats, setPlats] = useState<{ region: GuideRegion; stad?: string } | null>(null);
+  const [vald, setVald] = useState<Kurs | null>(null);
+
+  useEffect(() => {
+    let avbruten = false;
+    fetch("/api/plats").then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (!avbruten && d?.region) setPlats({ region: d.region, stad: d.stad || undefined });
+    }).catch(() => {});
+    return () => { avbruten = true; };
+  }, []);
+
+  const forslag = useMemo(() => topp3(kurser, u), [kurser, u]);
+  const antalIUrval = useMemo(() => filtrera(kurser, u).length, [kurser, u]);
+
+  function valj<K extends keyof Urval>(k: K, v: Urval[K]) {
+    const ny = { ...u, [k]: v };
+    setU(ny);
+    setSteg(k === "region" ? 2 : k === "nar" ? 3 : 4);
+  }
+
+  if (visaAlla) return <AllaVeckor kurser={kurser} start={u} onVald={setVald} vald={vald} tillbaka={() => setVisaAlla(false)} />;
+
+  return (
+    <>
+      {steg < 4 ? (
+        <div className="guide">
+          <div className="guide__topp">
+            <span className="guide__steg">Fråga {steg} av 3</span>
+            <span className="guide__bar" aria-hidden="true"><span style={{ width: `${(steg / 3) * 100}%` }} /></span>
+          </div>
+          {steg === 1 && (
+            <>
+              <h2>Var vill du gå kursen?</h2>
+              {plats && (
+                <div className="gissning">
+                  <span>Det verkar som att du är nära {plats.stad ?? regionNamn(plats.region)}. Vill du se veckor i {regionNamn(plats.region)}?</span>
+                  <button type="button" className="knapp knapp--mork knapp--sm" onClick={() => valj("region", plats.region)}>Ja, visa {regionNamn(plats.region)}</button>
+                </div>
+              )}
+              <div className="val">
+                {GUIDE_REGIONER.map((r) => (
+                  <button key={r.id} type="button" onClick={() => valj("region", r.id)}>
+                    <span className="val__topp">{r.namn}{plats?.region === r.id && <span className="forslag-tag">Förslag</span>}</span>
+                    <small>{r.text}</small>
+                  </button>
+                ))}
+                <button type="button" onClick={() => valj("region", "alla")}>Spelar ingen roll<small>Hela Sverige</small></button>
+              </div>
+            </>
+          )}
+          {steg === 2 && (
+            <>
+              <h2>När vill du gå?</h2>
+              <div className="val">
+                {NAR_VAL.map((n) => <button key={n.id} type="button" onClick={() => valj("nar", n.id as Nar)}>{n.namn}<small>{n.text}</small></button>)}
+              </div>
+            </>
+          )}
+          {steg === 3 && (
+            <>
+              <h2>Vad är viktigast för dig?</h2>
+              <div className="val">
+                {VIKTIGAST_VAL.map((v) => <button key={v.id} type="button" onClick={() => valj("viktigast", v.id as Viktigast)}>{v.namn}<small>{v.text}</small></button>)}
+              </div>
+            </>
+          )}
+          <div className="guide__fot">
+            {steg > 1 ? <button type="button" className="lankknapp" onClick={() => setSteg((steg - 1) as 1 | 2)}>Tillbaka</button> : <span />}
+            <button type="button" className="lankknapp" onClick={() => setVisaAlla(true)}>Hoppa över och visa alla {kurser.length} veckor</button>
+          </div>
+        </div>
+      ) : (
+        <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: 24, padding: 0 }}>
+          <div className="sek__topp" style={{ marginBottom: 0 }}>
+            <div>
+              <span className="eyebrow">Dina förslag</span>
+              <h2 className="rubrik">{forslag.length ? "Tre veckor som passar dig" : "Inga lediga veckor i ditt urval"}</h2>
+              <p className="ingress">
+                {u.region && u.region !== "alla" ? regionNamn(u.region as GuideRegion) : "Hela Sverige"} · {NAR_VAL.find((n) => n.id === u.nar)?.namn ?? "Alla datum"}. {antalIUrval} veckor matchar.
+              </p>
+            </div>
+            <button type="button" className="knapp knapp--kant knapp--sm" onClick={() => setSteg(1)}>Ändra svar</button>
+          </div>
+          {forslag.length > 0 ? (
+            <div className="forslag">
+              {forslag.map((k) => (
+                <article key={k.id} className="fkort">
+                  <div className="bildplats" aria-hidden="true">{initial(k.kursgard)}</div>
+                  <div className="fkort__in">
+                    <span className="fkort__varfor">{varfor(k, u)}</span>
+                    <span className="kort__vecka">Vecka {k.vecka} · {formatPeriod(k.start, k.slut)}</span>
+                    <h3 className="kort__namn">{k.kursgard}</h3>
+                    <span className="kort__ort">{k.ort}{k.handledare.length ? ` · ${k.handledare.join(" och ")}` : ""}</span>
+                    <div className="fkort__fot">
+                      <span className="kort__pris"><b>{formatKr(k.totalpris)}</b><span>exkl. moms, {prisText(k)}</span></span>
+                      <button type="button" className="knapp knapp--mork knapp--sm" onClick={() => setVald(k)}>Välj</button>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p className="info">Prova ett annat tidsfönster, eller få besked när nya veckor kommer upp via UGL-brevet nedan.</p>
+          )}
+          <div className="gissning">
+            <span>Vill du jämföra själv? Se alla veckor i en lista med filter.</span>
+            <button type="button" className="knapp knapp--kant knapp--sm" onClick={() => setVisaAlla(true)}>Visa alla veckor</button>
+          </div>
+          <div className="vitkort">
+            <div>
+              <span className="eyebrow">Inte redo än?</span>
+              <h3 className="h3" style={{ fontSize: 26, marginTop: 6 }}>Få nya veckor i {u.region && u.region !== "alla" ? regionNamn(u.region as GuideRegion) : "hela Sverige"} till mejlen</h3>
+            </div>
+            <UglBrevet id="guide-nl" kompakt region={u.region && u.region !== "alla" ? u.region : undefined} />
+          </div>
+        </div>
+      )}
+      {vald && <VeckoPanel k={vald} stang={() => setVald(null)} />}
+    </>
+  );
+}
+
+function AllaVeckor({ kurser, start, onVald, vald, tillbaka }: { kurser: Kurs[]; start: Urval; onVald: (k: Kurs) => void; vald: Kurs | null; tillbaka: () => void }) {
+  const [region, setRegion] = useState<GuideRegion | "alla">(start.region ?? "alla");
+  const [nar, setNar] = useState<Nar>(start.nar ?? "vet-ej");
+  const [baraLediga, setBaraLediga] = useState(true);
+  const lista = filtrera(kurser, { region, nar }).filter((k) => !baraLediga || k.status === "L");
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+      <div className="sek__topp" style={{ marginBottom: 0 }}>
+        <h2 className="rubrik">Alla kursveckor</h2>
+        <button type="button" className="knapp knapp--kant knapp--sm" onClick={tillbaka}>Tillbaka till guiden</button>
+      </div>
+      <div className="filter2" role="group" aria-label="Filtrera veckor">
+        <div className="filter2__rad"><span>Var</span>
+          {[{ id: "alla", namn: "Hela Sverige" }, ...GUIDE_REGIONER].map((r) => <button key={r.id} type="button" className="chip" aria-pressed={region === r.id} onClick={() => setRegion(r.id as GuideRegion | "alla")}>{r.namn}</button>)}
+        </div>
+        <div className="filter2__rad"><span>När</span>
+          {NAR_VAL.map((n) => <button key={n.id} type="button" className="chip" aria-pressed={nar === n.id} onClick={() => setNar(n.id)}>{n.id === "vet-ej" ? "Alla datum" : n.namn}</button>)}
+        </div>
+        <label className="kryss"><input type="checkbox" checked={baraLediga} onChange={(e) => setBaraLediga(e.target.checked)} /> Visa bara veckor med lediga platser</label>
+      </div>
+      <p aria-live="polite" style={{ color: "var(--ink-50)", fontSize: 15 }}>{lista.length} veckor</p>
+      <ul className="vlista">
+        {lista.map((k) => (
+          <li key={k.id} id={k.id} className="vrad">
+            <span className="vrad__bild" aria-hidden="true">{initial(k.kursgard)}</span>
+            <span className="vrad__tid"><span>Vecka {k.vecka}</span><b>{formatPeriod(k.start, k.slut)}</b></span>
+            <span className="vrad__plats"><b>{k.kursgard}</b><span>{k.ort}{k.handledare.length ? ` · ${k.handledare.join(" och ")}` : ""}</span></span>
+            <span className="vrad__pris"><b>{formatKr(k.totalpris)}</b><span>exkl. moms · {regionNamn(guideRegion(k))}</span></span>
+            <span className={`status${k.status === "F" ? " status--full" : ""}`}>{k.status === "L" ? "Lediga platser" : "Fullbokad"}</span>
+            <button type="button" className="knapp knapp--mork knapp--sm" onClick={() => onVald(k)} aria-label={`Välj vecka ${k.vecka} på ${k.kursgard}`}>Välj</button>
+          </li>
+        ))}
+      </ul>
+      {lista.length === 0 && <p className="info">Inga veckor matchar. Prova ett annat urval.</p>}
+    </div>
+  );
+}
+
+function VeckoPanel({ k, stang }: { k: Kurs; stang: () => void }) {
+  const [chef, setChef] = useState(false);
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && stang();
+    document.addEventListener("keydown", esc);
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", esc); document.body.style.overflow = ""; };
+  }, [stang]);
+  const path = `/vecka/${k.id}`;
+  const lank = typeof window !== "undefined" ? `${window.location.origin}${path}?utm_source=chef&utm_medium=delning&utm_campaign=chefsmejl` : path;
+  const chefText = `Hej!\n\nJag skulle vilja gå UGL, Utveckling av grupp och ledare, vecka ${k.vecka} (${formatPeriod(k.start, k.slut)}) på ${k.kursgard}.\n\nPris: ${formatKr(k.totalpris)} exkl. moms, ${prisText(k)}.\n\nMer om veckan: ${lank}\n\nKan vi prata om det?`;
+  return (
+    <div className="panel2" role="dialog" aria-modal="true" aria-labelledby="panel-rubrik">
+      <button type="button" className="panel2__bak" aria-label="Stäng" onClick={stang} />
+      <div className="panel2__in">
+        <div className="panel2__topp">
+          <div>
+            <span className="kort__vecka">Vecka {k.vecka} · {formatPeriod(k.start, k.slut)}</span>
+            <h2 id="panel-rubrik" style={{ fontSize: 34, marginTop: 6 }}>{k.kursgard}</h2>
+          </div>
+          <button type="button" className="stang" onClick={stang} aria-label="Stäng">×</button>
+        </div>
+        <div className="bildplats" aria-hidden="true">{initial(k.kursgard)}</div>
+        <dl className="fakta">
+          <dt>Ort</dt><dd>{k.ort}</dd>
+          <dt>Handledare</dt><dd>{k.handledare.length ? k.handledare.join(" och ") : "Meddelas senare"}</dd>
+          <dt>Kursavgift</dt><dd>{formatKr(k.kurspris)}</dd>
+          <dt>Kost och logi</dt><dd>{k.alltIngar ? "Ingår" : formatKr(k.logipris)}</dd>
+          <dt>Totalt</dt><dd><b>{formatKr(k.totalpris)}</b> exkl. moms</dd>
+          <dt>Status</dt><dd className={`status${k.status === "F" ? " status--full" : ""}`}>{k.status === "L" ? "Lediga platser" : "Fullbokad"}</dd>
+        </dl>
+        {k.status === "L" ? (
+          <Link href={`/boka?kurs=${encodeURIComponent(k.id)}`} className="knapp knapp--mork knapp--bred">Boka plats</Link>
+        ) : (
+          <Link href={`/kontakt?typ=bevaka&kurs=${encodeURIComponent(k.id)}`} className="knapp knapp--kant knapp--bred">Få besked om en plats blir ledig</Link>
+        )}
+        <button type="button" className="chef" aria-expanded={chef} onClick={() => setChef(!chef)}>Be din chef om godkännande <span aria-hidden="true">{chef ? "−" : "+"}</span></button>
+        {chef && (
+          <div className="chef__form">
+            <p style={{ fontSize: 16 }}>Färdigt mejl med datum, pris och länk. Du skickar det från din egen mejl.</p>
+            <a className="knapp knapp--mork" href={`mailto:?subject=${encodeURIComponent(`UGL vecka ${k.vecka}`)}&body=${encodeURIComponent(chefText)}`}>Öppna mejlet</a>
+          </div>
+        )}
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <b>Dela veckan</b>
+          <Delning path={path} plats="kursveckor" text={`UGL vecka ${k.vecka} på ${k.kursgard}, ${formatPeriod(k.start, k.slut)}.`} />
+        </div>
+      </div>
+    </div>
+  );
+}

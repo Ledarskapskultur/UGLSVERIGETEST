@@ -1,36 +1,37 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { Logo } from "./Logo";
 
 const LINKS = [
-  { href: "/vad-ar-ugl", label: "Om UGL" },
-  { href: "/forskning", label: "Forskning" },
-  { href: "/blogg", label: "Blogg" },
-  { href: "/kurser", label: "Bokning" },
+  { href: "/kurser", label: "Kursveckor" },
+  { href: "/vad-ar-ugl", label: "Vad är UGL?" },
+  { href: "/for-organisationer", label: "För organisationer" },
   { href: "/om-oss", label: "Om oss" },
 ];
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const path = usePathname();
   return (
-    <header className="header">
-      <div className="container">
-        <div className="header__inner">
-          <Link href="/" className="logo" aria-label="UGL Sverige, till startsidan">UGL <span>Sverige</span></Link>
-          <nav className="nav" aria-label="Huvudmeny">
-            {LINKS.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
-          </nav>
-          <div className="header__cta">
-            <Link href="/kontakt" className="btn btn--ghost btn--sm">Vi ringer upp dig</Link>
-            <Link href="/kurser" className="btn btn--sm">Boka UGL</Link>
-            <button className="menu-toggle" aria-expanded={open} aria-controls="mobilmeny" onClick={() => setOpen(!open)}>{open ? "Stäng" : "Meny"}</button>
-          </div>
-        </div>
-        <nav id="mobilmeny" className={`mobile-nav${open ? " is-open" : ""}`} aria-label="Mobilmeny">
-          {LINKS.map((l) => <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</Link>)}
-          <Link href="/kontakt" onClick={() => setOpen(false)}>Vi ringer upp dig</Link>
+    <header className="hd2">
+      <div className="hd2__in">
+        <Logo />
+        <nav className="hd2__nav" aria-label="Huvudmeny">
+          {LINKS.map((l) => (
+            <Link key={l.href} href={l.href} aria-current={path === l.href ? "page" : undefined}>{l.label}</Link>
+          ))}
+          <Link href="/kontakt" className="hd2__ring">Vi ringer upp dig</Link>
+          <Link href="/kurser" className="knapp knapp--mork knapp--sm">Hitta kursvecka</Link>
         </nav>
+        <button className="hd2__tg" aria-expanded={open} aria-controls="mobilmeny" onClick={() => setOpen(!open)}>{open ? "Stäng" : "Meny"}</button>
       </div>
+      <nav id="mobilmeny" className={`hd2__mob${open ? " is-open" : ""}`} aria-label="Mobilmeny">
+        {LINKS.map((l) => <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</Link>)}
+        <Link href="/kontakt" onClick={() => setOpen(false)}>Vi ringer upp dig</Link>
+        <Link href="/kurser" className="knapp knapp--mork" onClick={() => setOpen(false)}>Hitta kursvecka</Link>
+      </nav>
     </header>
   );
 }

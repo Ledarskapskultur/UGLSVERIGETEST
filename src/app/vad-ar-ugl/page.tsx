@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { Formular } from "@/components/Formular";
+import { UglBrevet } from "@/components/UglBrevet";
 import { breadcrumbLd } from "@/lib/schema";
 import { absUrl, SITE } from "@/lib/site";
 import { MALGRUPP } from "@/data/innehall";
@@ -253,6 +254,12 @@ export default function VadArUgl() {
               <Link href="/forskning" className="btn btn--ghost">Forskningen bakom</Link>
             </div>
           </div>
+        </div>
+      </section>
+      <section className="sek sek--sand" aria-labelledby="brevet">
+        <div className="wrap delad">
+          <div><span className="eyebrow">UGL-brevet</span><h2 id="brevet" className="rubrik">Inte redo att boka än?</h2><p className="ingress" style={{ marginTop: 0 }}>Få kommande kursveckor där du vill gå direkt i mejlen, en gång i månaden.</p></div>
+          <div className="vitkort"><UglBrevet id="vad-nl" /></div>
         </div>
       </section>
     </>
