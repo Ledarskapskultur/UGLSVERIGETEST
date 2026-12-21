@@ -172,15 +172,14 @@ function AllaVeckor({ kurser, start, onVald, vald, tillbaka }: { kurser: Kurs[];
   const lista = filtrera(kurser, { region, nar }).filter((k) => !baraLediga || k.status === "L");
   const rt = (k: Kurs) => restidMin(k, start.fran) ?? 0;
   const veckor = gruppera(lista, (k) => k.start).map(([s0, ks]) => [s0, [...ks].sort((a, b) => rt(a) - rt(b) || a.totalpris - b.totalpris)] as [string, Kurs[]]);
-  const antalSidor = Math.max(1, Math.ceil(veckor.length / PER_SIDA));
-  const aktuellSida = Math.min(sida, antalSidor - 1);
-  const synliga = veckor.slice(aktuellSida * PER_SIDA, aktuellSida * PER_SIDA + PER_SIDA);
+  const forsta = Math.max(0, Math.min(sida, veckor.length - 1));
+  const synliga = veckor.slice(forsta, forsta + PER_SIDA);
   const manader = gruppera(synliga, ([start]) => manadNamn(start));
   const [markerad, setMarkerad] = useState<string | null>(null);
   const topp = () => setTimeout(() => document.querySelector(".veckohopp, .mgrupp")?.scrollIntoView({ behavior: "smooth", block: "start" }), 30);
   function hoppa(start: string) {
     const idx = veckor.findIndex(([s0]) => s0 === start);
-    if (idx >= 0) setSida(Math.floor(idx / PER_SIDA));
+    if (idx >= 0) setSida(idx);
     setMarkerad(start);
     sparHandelse("hoppa_vecka", { start });
     setTimeout(() => document.getElementById(`vecka-${start}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
@@ -247,11 +246,11 @@ function AllaVeckor({ kurser, start, onVald, vald, tillbaka }: { kurser: Kurs[];
           })}
         </section>
       ))}
-      {antalSidor > 1 && (
+      {veckor.length > PER_SIDA && (
         <nav className="sidbyte" aria-label="Fler veckor">
-          <button type="button" className="knapp knapp--kant knapp--sm" disabled={aktuellSida === 0} onClick={() => { setSida(aktuellSida - 1); topp(); }}>Tidigare veckor</button>
+          <button type="button" className="knapp knapp--kant knapp--sm" disabled={forsta === 0} onClick={() => { setSida(Math.max(0, forsta - PER_SIDA)); topp(); }}>Tidigare veckor</button>
           <span>Vecka {synliga[0]?.[1][0].vecka} till {synliga[synliga.length - 1]?.[1][0].vecka} · visar {synliga.length} av {veckor.length} veckor</span>
-          <button type="button" className="knapp knapp--mork knapp--sm" disabled={aktuellSida >= antalSidor - 1} onClick={() => { setSida(aktuellSida + 1); topp(); sparHandelse("fler_veckor", { sida: aktuellSida + 1 }); }}>Visa 3 senare veckor</button>
+          <button type="button" className="knapp knapp--mork knapp--sm" disabled={forsta + PER_SIDA >= veckor.length} onClick={() => { setSida(forsta + PER_SIDA); topp(); sparHandelse("fler_veckor", { fran: forsta + PER_SIDA }); }}>Visa 3 senare veckor</button>
         </nav>
       )}
       <div className="vitkort">
