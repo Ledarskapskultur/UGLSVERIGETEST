@@ -535,3 +535,4 @@ h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
 .sidbyte span { font-size: 14px; color: var(--ink-50); }
 .sidbyte button:disabled { opacity: .35; cursor: default; transform: none; }
 .veckohopp, .mgrupp { scroll-margin-top: 100px; }
+.veckohopp button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }

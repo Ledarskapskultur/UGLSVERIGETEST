@@ -201,10 +201,12 @@ function AllaVeckor({ kurser, start, onVald, vald, tillbaka }: { kurser: Kurs[];
         <label className="kryss"><input type="checkbox" checked={baraLediga} onChange={(e) => setBaraLediga(e.target.checked)} /> Visa bara veckor med lediga platser</label>
       </div>
       <p aria-live="polite" style={{ color: "var(--ink-50)", fontSize: 15 }}>{veckor.length} kursveckor · {lista.length} kurstillfällen</p>
-      {veckor.length > 1 && (
-        <nav className="veckohopp" aria-label="Hoppa till vecka">
-          <span>Hoppa till vecka</span>
-          {veckor.map(([start, ks]) => <button key={start} type="button" onClick={() => hoppa(start)} title={`${ks[0].start} - ${ks[0].slut}`}>v. {ks[0].vecka}</button>)}
+      {veckor.length > PER_SIDA && (
+        <nav className="veckohopp" aria-label="Hoppa till månad">
+          <span>Hoppa till</span>
+          {gruppera(veckor, ([s0]) => manadNamn(s0)).map(([man, vl]) => (
+            <button key={man} type="button" aria-pressed={synliga.some(([s0]) => manadNamn(s0) === man)} onClick={() => hoppa(vl[0][0])}>{man.split(" ")[0].slice(0, 3)}</button>
+          ))}
         </nav>
       )}
       {manader.map(([man, vlist]) => (

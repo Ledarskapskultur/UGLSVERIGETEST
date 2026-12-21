@@ -135,9 +135,9 @@ const RADER = `
 2027-03-15|11|Mullsjö|Jönköping|Annika Banfield;Michael Kröger|0|L|28750
 2027-04-26|17|Mullsjö|Jönköping|Annika Banfield;Michael Kröger|0|L|28750
 2027-05-31|22|Mullsjö|Jönköping|Annika Banfield;Michael Kröger|0|L|28750
-2027-09-13|38|Mullsjö|Jönköping|Annika Banfield;Michael Kröger|0|L|28750
-2027-10-18|43|Mullsjö|Jönköping|Annika Banfield;Michael Kröger|0|L|28750
-2027-11-22|48|Mullsjö|Jönköping|Annika Banfield;Michael Kröger|0|L|28750
+2027-09-13|37|Mullsjö|Jönköping|Annika Banfield;Michael Kröger|0|L|28750
+2027-10-18|42|Mullsjö|Jönköping|Annika Banfield;Michael Kröger|0|L|28750
+2027-11-22|47|Mullsjö|Jönköping|Annika Banfield;Michael Kröger|0|L|28750
 `.trim();
 
 export type Ort = {
@@ -195,6 +195,16 @@ function ortFor(ort: string): Ort {
   return o;
 }
 
+/** ISO-veckonummer räknat från startdatum, så att veckan alltid stämmer med datumet. */
+function isoVecka(iso: string): number {
+  const d = new Date(iso + "T00:00:00Z");
+  if (Number.isNaN(d.getTime())) return 0;
+  const dag = (d.getUTCDay() + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - dag + 3);
+  const forsta = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
+  return 1 + Math.round(((d.getTime() - forsta.getTime()) / 86400000 - 3 + ((forsta.getUTCDay() + 6) % 7)) / 7);
+}
+
 export const KURSER: Kurs[] = RADER.split("\n")
   .map((rad) => rad.trim())
   .filter(Boolean)
@@ -208,7 +218,7 @@ export const KURSER: Kurs[] = RADER.split("\n")
       id: `${start}-${slugify(kursgard)}`,
       start,
       slut: addDays(start, 4),
-      vecka: Number(vecka),
+      vecka: isoVecka(start) || Number(vecka),
       kursgard,
       ort,
       ortSlug: o.slug,
