@@ -58,3 +58,16 @@ function Fotokredit({ b }: { b: AnlaggningsBild }) {
     </figcaption>
   );
 }
+
+/** Liten bild för listraden med alla veckor. */
+export function KursgardMini({ kursgard }: { kursgard: string }) {
+  const a = anlaggningFor(kursgard);
+  const bild = godkandaBilder(a)[0];
+  if (!bild) return <span className="vrad__bild" aria-hidden="true">{initial(a?.namn ?? kursgard)}</span>;
+  return (
+    <span className="vrad__bild" title={bild.fotograf ? `Foto: ${bild.fotograf}${bild.licens ? `, ${bild.licens}` : ""}` : undefined}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={bild.src.replace("width=1600", "width=330")} alt={bild.alt} loading="lazy" />
+    </span>
+  );
+}

@@ -7,7 +7,7 @@ import { GUIDE_REGIONER, guideRegion, regionNamn, type GuideRegion } from "@/lib
 import { NAR_VAL, VIKTIGAST_VAL, filtrera, initial, topp3, varfor, type Nar, type Urval, type Viktigast } from "@/lib/urval";
 import { Delning } from "./Delning";
 import { UglBrevet } from "./UglBrevet";
-import { KursgardBild, KursgardInfo } from "./Kursgard";
+import { KursgardBild, KursgardInfo, KursgardMini } from "./Kursgard";
 
 type Props = { kurser: Kurs[]; start?: Urval };
 
@@ -165,7 +165,7 @@ function AllaVeckor({ kurser, start, onVald, vald, tillbaka }: { kurser: Kurs[];
       <ul className="vlista">
         {lista.map((k) => (
           <li key={k.id} id={k.id} className="vrad">
-            <span className="vrad__bild" aria-hidden="true">{initial(k.kursgard)}</span>
+            <KursgardMini kursgard={k.kursgard} />
             <span className="vrad__tid"><span>Vecka {k.vecka}</span><b>{formatPeriod(k.start, k.slut)}</b></span>
             <span className="vrad__plats"><b>{k.kursgard}</b><span>{k.ort}{k.handledare.length ? ` · ${k.handledare.join(" och ")}` : ""}</span></span>
             <span className="vrad__pris"><b>{formatKr(k.totalpris)}</b><span>exkl. moms · {regionNamn(guideRegion(k))}</span></span>
