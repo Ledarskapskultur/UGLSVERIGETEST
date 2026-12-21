@@ -17,7 +17,7 @@ function prisText(k: Kurs) {
 
 export function KursGuide({ kurser, start }: Props) {
   const [u, setU] = useState<Urval>(start ?? {});
-  const [steg, setSteg] = useState<1 | 2 | 3 | 4>(start?.region && start?.nar ? (start.viktigast ? 4 : 3) : start?.region ? 2 : 1);
+  const [steg, setSteg] = useState<1 | 2 | 3 | 4>(start?.region && start?.nar ? (start.viktigast ? 4 : 3) : start?.nar ? 2 : 1);
   const [visaAlla, setVisaAlla] = useState(false);
   const [plats, setPlats] = useState<{ region: GuideRegion; stad?: string } | null>(null);
   const [vald, setVald] = useState<Kurs | null>(null);
@@ -36,7 +36,7 @@ export function KursGuide({ kurser, start }: Props) {
   function valj<K extends keyof Urval>(k: K, v: Urval[K]) {
     const ny = { ...u, [k]: v };
     setU(ny);
-    setSteg(k === "region" ? 2 : k === "nar" ? 3 : 4);
+    setSteg(k === "nar" ? 2 : k === "region" ? 3 : 4);
   }
 
   if (visaAlla) return <AllaVeckor kurser={kurser} start={u} onVald={setVald} vald={vald} tillbaka={() => setVisaAlla(false)} />;
@@ -50,6 +50,14 @@ export function KursGuide({ kurser, start }: Props) {
             <span className="guide__bar" aria-hidden="true"><span style={{ width: `${(steg / 3) * 100}%` }} /></span>
           </div>
           {steg === 1 && (
+            <>
+              <h2>När vill du gå?</h2>
+              <div className="val">
+                {NAR_VAL.map((n) => <button key={n.id} type="button" onClick={() => valj("nar", n.id as Nar)}>{n.namn}<small>{n.text}</small></button>)}
+              </div>
+            </>
+          )}
+          {steg === 2 && (
             <>
               <h2>Var vill du gå kursen?</h2>
               {plats && (
@@ -66,14 +74,6 @@ export function KursGuide({ kurser, start }: Props) {
                   </button>
                 ))}
                 <button type="button" onClick={() => valj("region", "alla")}>Spelar ingen roll<small>Hela Sverige</small></button>
-              </div>
-            </>
-          )}
-          {steg === 2 && (
-            <>
-              <h2>När vill du gå?</h2>
-              <div className="val">
-                {NAR_VAL.map((n) => <button key={n.id} type="button" onClick={() => valj("nar", n.id as Nar)}>{n.namn}<small>{n.text}</small></button>)}
               </div>
             </>
           )}
@@ -145,7 +145,10 @@ function AllaVeckor({ kurser, start, onVald, vald, tillbaka }: { kurser: Kurs[];
   const [region, setRegion] = useState<GuideRegion | "alla">(start.region ?? "alla");
   const [nar, setNar] = useState<Nar>(start.nar ?? "vet-ej");
   const [baraLediga, setBaraLediga] = useState(true);
+  const [visaManader, setVisaManader] = useState(3);
   const lista = filtrera(kurser, { region, nar }).filter((k) => !baraLediga || k.status === "L");
+  const veckor = gruppera(lista, (k) => k.start);
+  const manader = gruppera(veckor, ([start]) => manadNamn(start));
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       <div className="sek__topp" style={{ marginBottom: 0 }}>
@@ -161,20 +164,36 @@ function AllaVeckor({ kurser, start, onVald, vald, tillbaka }: { kurser: Kurs[];
         </div>
         <label className="kryss"><input type="checkbox" checked={baraLediga} onChange={(e) => setBaraLediga(e.target.checked)} /> Visa bara veckor med lediga platser</label>
       </div>
-      <p aria-live="polite" style={{ color: "var(--ink-50)", fontSize: 15 }}>{lista.length} veckor</p>
-      <ul className="vlista">
-        {lista.map((k) => (
-          <li key={k.id} id={k.id} className="vrad">
-            <KursgardMini kursgard={k.kursgard} />
-            <span className="vrad__tid"><span>v. {k.vecka}</span><b>{k.start} - {k.slut}</b></span>
-            <span className="vrad__plats"><b>{k.kursgard}</b></span>
-            <span className="vrad__ort">{k.ort}</span>
-            <span className="vrad__pris"><b>{formatKr(k.totalpris)}</b><span>exkl. moms</span></span>
-            <span className={`status${k.status === "F" ? " status--full" : ""}`}>{k.status === "L" ? "Lediga platser" : "Fullbokad"}</span>
-            <button type="button" className="knapp knapp--mork knapp--sm" onClick={() => onVald(k)} aria-label={`Välj vecka ${k.vecka} på ${k.kursgard}`}>Välj</button>
-          </li>
-        ))}
-      </ul>
+      <p aria-live="polite" style={{ color: "var(--ink-50)", fontSize: 15 }}>{veckor.length} kursveckor · {lista.length} kurstillfällen</p>
+      {manader.slice(0, visaManader).map(([man, vlist]) => (
+        <section key={man} className="mgrupp" aria-label={man}>
+          <h3 className="mgrupp__rubrik">{man}</h3>
+          {vlist.map(([start, ks]) => (
+            <article key={start} className="vkort">
+              <header className="vkort__topp">
+                <span className="vkort__v">Vecka {ks[0].vecka}</span>
+                <b className="vkort__datum">{ks[0].start} - {ks[0].slut}</b>
+                <span className="vkort__antal">{ks.length === 1 ? "1 kursgård" : `${ks.length} kursgårdar`}</span>
+              </header>
+              <ul className="vlista">
+                {ks.map((k) => (
+                  <li key={k.id} id={k.id} className="vrad">
+                    <KursgardMini kursgard={k.kursgard} />
+                    <span className="vrad__plats"><b>{k.kursgard}</b></span>
+                    <span className="vrad__ort">{k.ort}</span>
+                    <span className="vrad__pris"><b>{formatKr(k.totalpris)}</b><span>exkl. moms</span></span>
+                    <span className={`status${k.status === "F" ? " status--full" : ""}`}>{k.status === "L" ? "Lediga platser" : "Fullbokad"}</span>
+                    <button type="button" className="knapp knapp--mork knapp--sm" onClick={() => onVald(k)} aria-label={`Välj vecka ${k.vecka} på ${k.kursgard}`}>Välj</button>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </section>
+      ))}
+      {manader.length > visaManader && (
+        <button type="button" className="knapp knapp--kant" style={{ alignSelf: "center" }} onClick={() => setVisaManader(visaManader + 3)}>Visa fler månader</button>
+      )}
       {lista.length === 0 && <p className="info">Inga veckor matchar. Prova ett annat urval.</p>}
     </div>
   );
@@ -231,4 +250,12 @@ function VeckoPanel({ k, stang }: { k: Kurs; stang: () => void }) {
       </div>
     </div>
   );
+}
+
+const MANADER = ["Januari", "Februari", "Mars", "April", "Maj", "Juni", "Juli", "Augusti", "September", "Oktober", "November", "December"];
+function manadNamn(iso: string) { const [y, m] = iso.split("-").map(Number); return `${MANADER[m - 1]} ${y}`; }
+function gruppera<T>(arr: T[], nyckel: (x: T) => string): [string, T[]][] {
+  const m = new Map<string, T[]>();
+  for (const x of arr) { const n = nyckel(x); if (!m.has(n)) m.set(n, []); m.get(n)!.push(x); }
+  return [...m.entries()];
 }

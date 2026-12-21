@@ -470,3 +470,16 @@ h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
 .vrad__ort { flex: 0 0 150px; font-size: 15px; color: var(--ink-70); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vrad__pris { flex: 0 0 170px; }
 @media (max-width: 860px) { .vrad__ort { flex: 1 1 auto; order: 4; } .vrad__pris { flex: 0 0 auto; } }
+
+/* Listan grupperad på tid: månad, vecka, kursgårdar */
+.mgrupp { display: flex; flex-direction: column; gap: 12px; }
+.mgrupp__rubrik { font-size: 26px; letter-spacing: -0.03em; margin-top: 12px; }
+.vkort { background: #FFFFFF; border: 1px solid var(--ink-15); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.vkort__topp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 2px 6px 6px; border-bottom: 1px solid var(--ink-15); }
+.vkort__v { font-family: var(--font-mono); font-size: 14px; color: var(--accent); }
+.vkort__datum { font-size: 19px; font-variant-numeric: tabular-nums; }
+.vkort__antal { margin-left: auto; font-size: 14px; color: var(--ink-50); }
+.vkort .vlista { gap: 0; }
+.vkort .vrad { border: 0; border-radius: 10px; padding: 6px; }
+.vkort .vrad + .vrad { border-top: 1px solid var(--ink-15); border-radius: 0; }
+.vkort .vrad:hover { background: var(--sand); }
