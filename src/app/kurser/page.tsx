@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { kommande } from "@/data/kurser";
 import { GUIDE_REGIONER, type GuideRegion } from "@/lib/region";
 import { NAR_VAL, VIKTIGAST_VAL, type Nar, type Urval, type Viktigast } from "@/lib/urval";
+import { RESTID_VAL, UTGANGSORTER } from "@/lib/restid";
 import { courseLd, breadcrumbLd } from "@/lib/schema";
 import { absUrl } from "@/lib/site";
 
@@ -26,6 +27,8 @@ export default async function Kurser({ searchParams }: { searchParams: Sp }) {
     region: region === "alla" ? "alla" : GUIDE_REGIONER.some((r) => r.id === region) ? (region as GuideRegion) : undefined,
     nar: NAR_VAL.some((n) => n.id === s("nar")) ? (s("nar") as Nar) : undefined,
     viktigast: VIKTIGAST_VAL.some((v) => v.id === s("viktigast")) ? (s("viktigast") as Viktigast) : undefined,
+    fran: UTGANGSORTER.some((o) => o.namn === s("fran")) ? s("fran") : undefined,
+    restid: RESTID_VAL.some((r) => String(r.min) === s("restid")) ? Number(s("restid")) : undefined,
   };
   const kurser = kommande();
   return (
@@ -36,7 +39,7 @@ export default async function Kurser({ searchParams }: { searchParams: Sp }) {
         <div className="wrap">
           <span className="eyebrow">Kursveckor 2027</span>
           <h1 className="rubrik" style={{ fontSize: "clamp(36px, 5vw, 60px)" }}>Hitta din UGL-vecka</h1>
-          <p className="ingress">{kurser.length} öppna veckor på kursgårdar i hela Sverige. Svara på tre frågor så visar vi de tre som passar dig bäst.</p>
+          <p className="ingress">{kurser.length} öppna veckor på kursgårdar i hela Sverige. Svara på tre frågor om när och varifrån, så visar vi de tre som passar dig bäst.</p>
         </div>
       </section>
       <section className="sek sek--papper" style={{ paddingTop: 40 }}>

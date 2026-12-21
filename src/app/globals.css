@@ -504,3 +504,29 @@ h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
 .veckohopp button:hover { border-color: var(--ink); }
 .vkort { scroll-margin-top: 100px; }
 .vkort.is-markerad { outline: 3px solid var(--cta); }
+
+/* Spara och Mina veckor */
+.spara { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.spara__knapp { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #C9C4BA; background: #fff; color: var(--ink); border-radius: 999px; padding: 8px 14px; font-weight: 600; font-size: 14px; min-height: 40px; cursor: pointer; }
+.spara__knapp span { font-size: 16px; color: #B23A3A; }
+.spara__knapp.is-sparad { background: #FBEDEC; border-color: #E2B4B0; }
+.spara__knapp--liten { padding: 0; width: 40px; justify-content: center; }
+.spara__full { font-size: 12px; color: #8A3A2A; max-width: 180px; }
+.mina { position: fixed; right: 20px; bottom: 20px; z-index: 90; }
+.mina__flik { background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: 14px 20px; font-weight: 700; font-size: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.25); cursor: pointer; min-height: 48px; }
+.mina__flik span { color: #F3A6A0; }
+.mina__flik b { background: var(--cta); color: var(--ink); border-radius: 999px; padding: 2px 8px; margin-left: 6px; font-size: 13px; }
+.mina__ruta { width: min(400px, calc(100vw - 40px)); max-height: calc(100vh - 120px); overflow-y: auto; background: #fff; border-radius: 20px; box-shadow: 0 16px 48px rgba(0,0,0,.25); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.mina__topp { display: flex; justify-content: space-between; align-items: center; font-size: 18px; }
+.mina__lista { display: flex; flex-direction: column; gap: 10px; }
+.mina__lista li { border: 1px solid var(--ink-15); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.mina__lista li > div:first-child { display: flex; flex-direction: column; gap: 2px; }
+.mina__ort { font-size: 14px; color: var(--ink-70); }
+.mina__knappar { display: flex; gap: 12px; align-items: center; }
+.mina__val { display: flex; flex-direction: column; gap: 8px; }
+.mina__input { padding: 12px 14px; border: 1px solid #C9C4BA; border-radius: 12px; font-size: 16px; }
+.mina__not { font-size: 13px; color: var(--ink-50); text-align: center; }
+.fkort__fotknappar { display: flex; gap: 8px; align-items: center; }
+.restid { font-size: 14px; color: var(--accent-2); font-weight: 600; }
+.ort-val { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ort-val select { padding: 12px 14px; border: 1px solid #C9C4BA; border-radius: 12px; font-size: 17px; font-weight: 600; background: #fff; min-width: 220px; }

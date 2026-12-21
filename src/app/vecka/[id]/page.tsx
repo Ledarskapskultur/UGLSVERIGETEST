@@ -13,6 +13,7 @@ import { anlaggningFor } from "@/data/anlaggningar";
 import { Trygghet } from "@/components/Trygghet";
 import { chefMailto } from "@/lib/chef";
 import { KursgardTaggar } from "@/components/Kursgard";
+import { SparaKnapp } from "@/components/Sparade";
 
 type P = { params: Promise<{ id: string }> };
 
@@ -57,6 +58,7 @@ export default async function Vecka({ params }: P) {
               {k.status === "L"
                 ? <Link href={`/boka?kurs=${encodeURIComponent(k.id)}`} className="knapp knapp--mork">Reservera plats</Link>
                 : <Link href={`/kontakt?typ=bevaka&kurs=${encodeURIComponent(k.id)}`} className="knapp knapp--kant">Fullbokad: få besked om en plats blir ledig</Link>}
+              <SparaKnapp k={k} />
               <a href={chefMailto(k, absUrl("").replace(/\/$/, ""))} className="knapp knapp--kant">Be din chef om godkännande</a>
             </div>
             {k.status === "L" && <Trygghet />}

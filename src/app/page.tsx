@@ -7,7 +7,7 @@ import { Delning } from "@/components/Delning";
 import { UglBrevet } from "@/components/UglBrevet";
 import { FAQ, VECKAN } from "@/data/innehall";
 import { kommande, formatKr, formatPeriod, UGL_KURSPRIS } from "@/data/kurser";
-import { GUIDE_REGIONER } from "@/lib/region";
+import { UTGANGSORTER } from "@/lib/restid";
 import { NAR_VAL } from "@/lib/urval";
 import { KursgardBild } from "@/components/Kursgard";
 import { anlaggningFor } from "@/data/anlaggningar";
@@ -41,10 +41,10 @@ export default function Start() {
           <h1 id="hero-rubrik">Effektivt ledarskap märks i dina beteenden. Inte i dina avsikter.</h1>
           <p className="ingress">Alla öppna UGL-veckor i Sverige på ett ställe. Svara på två frågor så visar vi de veckor som passar dig.</p>
           <form className="sok" action="/kurser" method="get">
-            <div className="sok__falt"><label htmlFor="h-var">Var</label>
-              <select id="h-var" name="region" defaultValue="alla"><option value="alla">Hela Sverige</option>{GUIDE_REGIONER.map((r) => <option key={r.id} value={r.id}>{r.namn}</option>)}</select></div>
             <div className="sok__falt"><label htmlFor="h-nar">När</label>
               <select id="h-nar" name="nar" defaultValue="vet-ej">{NAR_VAL.map((n) => <option key={n.id} value={n.id}>{n.id === "vet-ej" ? "Alla datum" : n.namn}</option>)}</select></div>
+            <div className="sok__falt"><label htmlFor="h-fran">Jag utgår från</label>
+              <select id="h-fran" name="fran" defaultValue=""><option value="">Välj ort</option>{UTGANGSORTER.map((o) => <option key={o.namn} value={o.namn}>{o.namn}</option>)}</select></div>
             <button className="knapp knapp--gul" type="submit">Hitta min vecka</button>
           </form>
           <p className="hero2__fakta">{alla.length} kursveckor · {new Set(alla.map((k) => k.kursgard)).size} kursgårdar · kursavgift från {formatKr(UGL_KURSPRIS)} exkl. moms</p>

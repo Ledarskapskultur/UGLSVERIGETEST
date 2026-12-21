@@ -4,7 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import type { Kurs } from "@/data/kurser";
 import { formatKr, formatPeriod } from "@/data/kurser";
 import { GUIDE_REGIONER, guideRegion, regionNamn, type GuideRegion } from "@/lib/region";
-import { NAR_VAL, VIKTIGAST_VAL, filtrera, initial, topp3, varfor, type Nar, type Urval, type Viktigast } from "@/lib/urval";
+import { NAR_VAL, filtrera, topp3, varfor, antalMatchande, type Nar, type Urval } from "@/lib/urval";
+import { RESTID_VAL, UTGANGSORTER, hittaOrt, restidMin, restidText } from "@/lib/restid";
+import { SparaKnapp } from "./Sparade";
 import { Delning } from "./Delning";
 import { UglBrevet } from "./UglBrevet";
 import { KursgardBild, KursgardInfo, KursgardMini, KursgardTaggar } from "./Kursgard";
@@ -21,32 +23,34 @@ function prisText(k: Kurs) {
 
 export function KursGuide({ kurser, start }: Props) {
   const [u, setU] = useState<Urval>(start ?? {});
-  const [steg, setSteg] = useState<1 | 2 | 3 | 4>(start?.region && start?.nar ? (start.viktigast ? 4 : 3) : start?.nar ? 2 : 1);
+  const [steg, setSteg] = useState<1 | 2 | 3 | 4>(start?.nar && start?.fran && start?.restid !== undefined ? 4 : start?.nar && start?.fran ? 3 : start?.nar ? 2 : 1);
   const [visaAlla, setVisaAlla] = useState(false);
-  const [plats, setPlats] = useState<{ region: GuideRegion; stad?: string } | null>(null);
+  const [gissadOrt, setGissadOrt] = useState<string | undefined>(undefined);
+  const [valdOrt, setValdOrt] = useState<string>(start?.fran ?? "");
   const [vald, setVald] = useState<Kurs | null>(null);
 
   useEffect(() => {
     let avbruten = false;
     fetch("/api/plats").then((r) => (r.ok ? r.json() : null)).then((d) => {
-      if (!avbruten && d?.region) setPlats({ region: d.region, stad: d.stad || undefined });
+      const ort = hittaOrt(d?.stad ? decodeURIComponent(d.stad) : undefined);
+      if (!avbruten && ort) { setGissadOrt(ort); setValdOrt((v) => v || ort); }
     }).catch(() => {});
     return () => { avbruten = true; };
   }, []);
 
   const forslag = useMemo(() => topp3(kurser, u), [kurser, u]);
   useEffect(() => { if (steg === 4) sparHandelse("forslag_visade", { antal: forslag.length }); }, [steg, forslag.length]);
-  const antalIUrval = useMemo(() => filtrera(kurser, u).length, [kurser, u]);
+  const antal = useMemo(() => antalMatchande(kurser, u), [kurser, u]);
 
-  function valj<K extends keyof Urval>(k: K, v: Urval[K]) {
-    const ny = { ...u, [k]: v };
+  function valj<K extends keyof Urval>(k: K, v: Urval[K], nasta: 2 | 3 | 4) {
     sparHandelse("guide_svar", { fraga: String(k), svar: String(v) });
-    setU(ny);
-    setSteg(k === "nar" ? 2 : k === "region" ? 3 : 4);
+    setU((x) => ({ ...x, [k]: v }));
+    setSteg(nasta);
   }
 
-  if (visaAlla) return <AllaVeckor kurser={kurser} start={u} onVald={setVald} vald={vald} tillbaka={() => setVisaAlla(false)} />;
+  if (visaAlla) return <><AllaVeckor kurser={kurser} start={u} onVald={setVald} vald={vald} tillbaka={() => setVisaAlla(false)} />{vald && <VeckoPanel k={vald} fran={u.fran} stang={() => setVald(null)} />}</>;
 
+  const restidNamn = RESTID_VAL.find((r) => r.min === u.restid)?.namn;
   return (
     <>
       {steg < 4 ? (
@@ -59,41 +63,37 @@ export function KursGuide({ kurser, start }: Props) {
             <>
               <h2>När vill du gå?</h2>
               <div className="val">
-                {NAR_VAL.map((n) => <button key={n.id} type="button" onClick={() => valj("nar", n.id as Nar)}>{n.namn}<small>{n.text}</small></button>)}
+                {NAR_VAL.map((n) => <button key={n.id} type="button" onClick={() => valj("nar", n.id as Nar, 2)}>{n.namn}<small>{n.text}</small></button>)}
               </div>
             </>
           )}
           {steg === 2 && (
             <>
-              <h2>Var vill du gå kursen?</h2>
-              {plats && (
-                <div className="gissning">
-                  <span>Det verkar som att du är nära {plats.stad ?? regionNamn(plats.region)}. Vill du se veckor i {regionNamn(plats.region)}?</span>
-                  <button type="button" className="knapp knapp--mork knapp--sm" onClick={() => valj("region", plats.region)}>Ja, visa {regionNamn(plats.region)}</button>
-                </div>
-              )}
-              <div className="val">
-                {GUIDE_REGIONER.map((r) => (
-                  <button key={r.id} type="button" onClick={() => valj("region", r.id)}>
-                    <span className="val__topp">{r.namn}{plats?.region === r.id && <span className="forslag-tag">Förslag</span>}</span>
-                    <small>{r.text}</small>
-                  </button>
-                ))}
-                <button type="button" onClick={() => valj("region", "alla")}>Spelar ingen roll<small>Hela Sverige</small></button>
-              </div>
+              <h2>Var utgår du från?</h2>
+              <p style={{ color: "var(--ink-70)", fontSize: 17 }}>Vi räknar ut ungefär hur lång resan blir till varje kursgård.</p>
+              <form className="ort-val" onSubmit={(e) => { e.preventDefault(); if (valdOrt) valj("fran", valdOrt, 3); }}>
+                <label className="vh" htmlFor="g-ort">Ort</label>
+                <select id="g-ort" value={valdOrt} onChange={(e) => setValdOrt(e.target.value)} required>
+                  <option value="" disabled>Välj ort</option>
+                  {UTGANGSORTER.map((o) => <option key={o.namn} value={o.namn}>{o.namn}</option>)}
+                </select>
+                <button type="submit" className="knapp knapp--mork" disabled={!valdOrt}>Fortsätt</button>
+                {gissadOrt && valdOrt === gissadOrt && <span className="forslag-tag">Förslag utifrån var du är</span>}
+              </form>
+              <button type="button" className="lankknapp" style={{ alignSelf: "flex-start" }} onClick={() => { setU((x) => ({ ...x, fran: undefined, restid: 0 })); sparHandelse("guide_svar", { fraga: "fran", svar: "hoppa" }); setSteg(4); }}>Platsen spelar ingen roll</button>
             </>
           )}
           {steg === 3 && (
             <>
-              <h2>Vad är viktigast för dig?</h2>
+              <h2>Hur långt vill du resa från {u.fran}?</h2>
               <div className="val">
-                {VIKTIGAST_VAL.map((v) => <button key={v.id} type="button" onClick={() => valj("viktigast", v.id as Viktigast)}>{v.namn}<small>{v.text}</small></button>)}
+                {RESTID_VAL.map((r) => <button key={r.min} type="button" onClick={() => valj("restid", r.min, 4)}>{r.namn}<small>{r.text}</small></button>)}
               </div>
             </>
           )}
           <div className="guide__fot">
             {steg > 1 ? <button type="button" className="lankknapp" onClick={() => setSteg((steg - 1) as 1 | 2)}>Tillbaka</button> : <span />}
-            <button type="button" className="lankknapp" onClick={() => setVisaAlla(true)}>Hoppa över och visa alla {kurser.length} veckor</button>
+            <button type="button" className="lankknapp" onClick={() => setVisaAlla(true)}>Hoppa över och visa alla veckor</button>
           </div>
         </div>
       ) : (
@@ -101,9 +101,9 @@ export function KursGuide({ kurser, start }: Props) {
           <div className="sek__topp" style={{ marginBottom: 0 }}>
             <div>
               <span className="eyebrow">Dina förslag</span>
-              <h2 className="rubrik">{forslag.length ? "Tre veckor som passar dig" : "Inga lediga veckor i ditt urval"}</h2>
+              <h2 className="rubrik">{forslag.length ? "Tre förslag som passar dig" : "Inga lediga veckor med de svaren"}</h2>
               <p className="ingress">
-                {u.region && u.region !== "alla" ? regionNamn(u.region as GuideRegion) : "Hela Sverige"} · {NAR_VAL.find((n) => n.id === u.nar)?.namn ?? "Alla datum"}. {antalIUrval} veckor matchar.
+                {NAR_VAL.find((n) => n.id === u.nar)?.namn ?? "Alla datum"}{u.fran ? ` · från ${u.fran}` : ""}{restidNamn && u.restid ? `, ${restidNamn.toLowerCase()}` : ""}. {antal} kurstillfällen matchar.
               </p>
             </div>
             <button type="button" className="knapp knapp--kant knapp--sm" onClick={() => setSteg(1)}>Ändra svar</button>
@@ -118,20 +118,25 @@ export function KursGuide({ kurser, start }: Props) {
                     <span className="fkort__varfor">{i === 0 ? varfor(k, u) : "Alternativ att jämföra med"}</span>
                     <span className="kort__vecka">Vecka {k.vecka} · {formatPeriod(k.start, k.slut)}</span>
                     <h3 className="kort__namn">{k.kursgard}</h3>
-                    <span className="kort__ort">{k.ort}{k.handledare.length ? ` · ${k.handledare.join(" och ")}` : ""}</span>
+                    <span className="kort__ort">{k.ort}</span>
+                    {u.fran && <span className="restid">{restidText(restidMin(k, u.fran), u.fran)}</span>}
                     <KursgardTaggar kursgard={k.kursgard} />
                     <a className="fkort__chef" href={chefMailto(k, typeof window !== "undefined" ? window.location.origin : SITE.url)} onClick={() => sparHandelse("chef_mejl", { plats: "forslag", vecka: k.vecka })}>Skicka till din chef</a>
                     <div className="fkort__fot">
                       <span className="kort__pris"><b>{formatKr(k.totalpris)}</b><span>exkl. moms, {prisText(k)}</span></span>
-                      <button type="button" className="knapp knapp--mork knapp--sm" onClick={() => { setVald(k); sparHandelse("valj_vecka", { plats: i === 0 ? "forslag_topp" : "forslag", vecka: k.vecka }); }}>Välj</button>
+                      <span className="fkort__fotknappar">
+                        <SparaKnapp k={k} liten />
+                        <button type="button" className="knapp knapp--mork knapp--sm" onClick={() => { setVald(k); sparHandelse("valj_vecka", { plats: i === 0 ? "forslag_topp" : "forslag", vecka: k.vecka }); }}>Välj</button>
+                      </span>
                     </div>
                   </div>
                 </article>
               ))}
             </div>
           ) : (
-            <p className="info">Prova ett annat tidsfönster, eller få besked när nya veckor kommer upp via UGL-brevet nedan.</p>
+            <p className="info">Prova ett annat tidsfönster eller en längre restid. Du kan också få besked när nya veckor kommer upp via UGL-brevet nedan.</p>
           )}
+          <p className="info">Spara de veckor du gillar med hjärtat, upp till tre. Sedan kan du skicka dem till dig själv eller till din chef från "Mina veckor".</p>
           <div className="hjalp">
             <span><b>Passar ingen vecka?</b><br />Vi ringer upp och hittar en vecka som fungerar för dig.</span>
             <span style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
@@ -140,19 +145,19 @@ export function KursGuide({ kurser, start }: Props) {
             </span>
           </div>
           <div className="gissning">
-            <span>Vill du jämföra själv? Se alla veckor i en lista med filter.</span>
+            <span>Vill du jämföra själv? Se alla veckor i en lista.</span>
             <button type="button" className="knapp knapp--kant knapp--sm" onClick={() => setVisaAlla(true)}>Visa alla veckor</button>
           </div>
           <div className="vitkort">
             <div>
               <span className="eyebrow">Inte redo än?</span>
-              <h3 className="h3" style={{ fontSize: 26, marginTop: 6 }}>Få nya veckor i {u.region && u.region !== "alla" ? regionNamn(u.region as GuideRegion) : "hela Sverige"} till mejlen</h3>
+              <h3 className="h3" style={{ fontSize: 26, marginTop: 6 }}>Få nya kursveckor till mejlen</h3>
             </div>
-            <UglBrevet id="guide-nl" kompakt region={u.region && u.region !== "alla" ? u.region : undefined} />
+            <UglBrevet id="guide-nl" kompakt />
           </div>
         </div>
       )}
-      {vald && <VeckoPanel k={vald} stang={() => setVald(null)} />}
+      {vald && <VeckoPanel k={vald} fran={u.fran} stang={() => setVald(null)} />}
     </>
   );
 }
@@ -213,6 +218,7 @@ function AllaVeckor({ kurser, start, onVald, vald, tillbaka }: { kurser: Kurs[];
                     <span className="vrad__ort">{k.ort}</span>
                     <span className="vrad__pris"><b>{formatKr(k.totalpris)}</b><span>exkl. moms</span></span>
                     <span className={`status${k.status === "F" ? " status--full" : ""}`}>{k.status === "L" ? "Lediga platser" : "Fullbokad"}</span>
+                    <SparaKnapp k={k} liten />
                     <button type="button" className="knapp knapp--mork knapp--sm" onClick={() => { onVald(k); sparHandelse("valj_vecka", { plats: "lista", vecka: k.vecka }); }} aria-label={`Välj vecka ${k.vecka} på ${k.kursgard}`}>Välj</button>
                   </li>
                 ))}
@@ -233,7 +239,7 @@ function AllaVeckor({ kurser, start, onVald, vald, tillbaka }: { kurser: Kurs[];
   );
 }
 
-function VeckoPanel({ k, stang }: { k: Kurs; stang: () => void }) {
+function VeckoPanel({ k, fran, stang }: { k: Kurs; fran?: string; stang: () => void }) {
   const [chef, setChef] = useState(false);
   useEffect(() => {
     const esc = (e: KeyboardEvent) => e.key === "Escape" && stang();
@@ -258,7 +264,7 @@ function VeckoPanel({ k, stang }: { k: Kurs; stang: () => void }) {
         <KursgardBild kursgard={k.kursgard} />
         <KursgardInfo kursgard={k.kursgard} />
         <dl className="fakta">
-          <dt>Ort</dt><dd>{k.ort}</dd>
+          <dt>Ort</dt><dd>{k.ort}{fran ? <><br /><span className="restid">{restidText(restidMin(k, fran), fran)}</span></> : null}</dd>
           <dt>Handledare</dt><dd>{k.handledare.length ? k.handledare.join(" och ") : "Meddelas senare"}</dd>
           <dt>Kursavgift</dt><dd>{formatKr(k.kurspris)}</dd>
           <dt>Kost och logi</dt><dd>{k.alltIngar ? "Ingår" : formatKr(k.logipris)}</dd>
@@ -266,7 +272,7 @@ function VeckoPanel({ k, stang }: { k: Kurs; stang: () => void }) {
           <dt>Status</dt><dd className={`status${k.status === "F" ? " status--full" : ""}`}>{k.status === "L" ? "Lediga platser" : "Fullbokad"}</dd>
         </dl>
         {k.status === "L" ? (
-          <><Link href={`/boka?kurs=${encodeURIComponent(k.id)}`} className="knapp knapp--mork knapp--bred" onClick={() => sparHandelse("reservera_klick", { plats: "panel", vecka: k.vecka })}>Reservera plats</Link><Trygghet /></>
+          <><Link href={`/boka?kurs=${encodeURIComponent(k.id)}`} className="knapp knapp--mork knapp--bred" onClick={() => sparHandelse("reservera_klick", { plats: "panel", vecka: k.vecka })}>Reservera plats</Link><SparaKnapp k={k} /><Trygghet /></>
         ) : (
           <Link href={`/kontakt?typ=bevaka&kurs=${encodeURIComponent(k.id)}`} className="knapp knapp--kant knapp--bred">Få besked om en plats blir ledig</Link>
         )}
