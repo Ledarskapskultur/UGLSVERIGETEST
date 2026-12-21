@@ -253,11 +253,8 @@ export function formatDatum(iso: string): string {
 }
 
 export function formatPeriod(start: string, slut: string): string {
-  const [y1, m1, d1] = start.split("-").map(Number);
-  const [y2, m2, d2] = slut.split("-").map(Number);
-  const man = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
-  if (m1 === m2) return `${d1} till ${d2} ${man[m1 - 1]} ${y1}`;
-  return `${d1} ${man[m1 - 1]} till ${d2} ${man[m2 - 1]} ${y2}`;
+  // Datumformat på hela sajten: 2027-01-25 - 2027-01-29
+  return `${start} - ${slut}`;
 }
 
 export function formatKr(n: number): string {
