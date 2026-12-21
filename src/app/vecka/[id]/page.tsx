@@ -51,7 +51,7 @@ export default async function Vecka({ params }: P) {
             </dl>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 12 }}>
               {k.status === "L"
-                ? <Link href={`/boka?kurs=${encodeURIComponent(k.id)}`} className="knapp knapp--mork">Boka plats</Link>
+                ? <Link href={`/boka?kurs=${encodeURIComponent(k.id)}`} className="knapp knapp--mork">Reservera plats</Link>
                 : <Link href={`/kontakt?typ=bevaka&kurs=${encodeURIComponent(k.id)}`} className="knapp knapp--kant">Fullbokad: få besked om en plats blir ledig</Link>}
               <Link href="/kurser" className="knapp knapp--kant">Jämför andra veckor</Link>
             </div>

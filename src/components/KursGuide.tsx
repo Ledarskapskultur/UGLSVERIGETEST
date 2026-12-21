@@ -212,7 +212,7 @@ function VeckoPanel({ k, stang }: { k: Kurs; stang: () => void }) {
           <dt>Status</dt><dd className={`status${k.status === "F" ? " status--full" : ""}`}>{k.status === "L" ? "Lediga platser" : "Fullbokad"}</dd>
         </dl>
         {k.status === "L" ? (
-          <Link href={`/boka?kurs=${encodeURIComponent(k.id)}`} className="knapp knapp--mork knapp--bred">Boka plats</Link>
+          <Link href={`/boka?kurs=${encodeURIComponent(k.id)}`} className="knapp knapp--mork knapp--bred">Reservera plats</Link>
         ) : (
           <Link href={`/kontakt?typ=bevaka&kurs=${encodeURIComponent(k.id)}`} className="knapp knapp--kant knapp--bred">Få besked om en plats blir ledig</Link>
         )}

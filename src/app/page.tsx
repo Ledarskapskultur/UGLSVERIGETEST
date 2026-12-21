@@ -115,7 +115,7 @@ export default function Start() {
           <ol className="steg">
             <li><span>01</span><b>Hitta din vecka</b><p>Svara på tre frågor eller bläddra bland alla veckor.</p></li>
             <li><span>02</span><b>Stäm av med chefen</b><p>Skicka ett färdigt mejl med datum, pris och länk.</p></li>
-            <li><span>03</span><b>Boka och få bekräftelse</b><p>Fakturauppgifterna kan du lämna senare. Vi bekräftar inom en arbetsdag.</p></li>
+            <li><span>03</span><b>Reservera på en minut</b><p>Namn, mejl och mobil. Fakturauppgifterna fyller du i via länken i mejlet.</p></li>
           </ol>
         </div>
       </section>

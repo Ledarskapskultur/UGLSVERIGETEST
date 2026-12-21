@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 export const runtime = "nodejs";
 
 /**
- * Tar emot alla formulär på sajten (boka, intresse, bevaka, ring, nyhetsbrev, foretag, kommun, omdome).
+ * Tar emot alla formulär på sajten (boka, reservation, komplettering, intresse, bevaka, ring, nyhetsbrev, foretag, kommun, omdome).
  * - Skickar vidare till FORM_WEBHOOK_URL om den finns (t.ex. Make, Zapier, Supabase edge function).
  * - Mejlar via Resend om RESEND_API_KEY finns.
  * - Loggar alltid till serverloggen så att inget försvinner medan integrationerna sätts upp.
@@ -45,6 +45,28 @@ export async function POST(req: Request) {
         headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
         body: JSON.stringify({ from, to, reply_to: epost, subject: `[UGL Sverige] ${typ}: ${data.namn || epost}`, html: `<table>${rows}</table>` }),
       }).catch((e) => console.error("resend", e))
+    );
+  }
+
+  // Reservation: mejla deltagaren en länk där fakturauppgifterna fylls i.
+  if (typ === "reservation" && process.env.RESEND_API_KEY) {
+    const from = process.env.FORM_FROM_EMAIL || `UGL Sverige <noreply@${new URL(SITE.url).hostname.replace(/^www\./, "")}>`;
+    const bas = new URL(req.url).origin;
+    const lank = `${bas}/komplettera?kurs=${encodeURIComponent(String(data.kurs || ""))}&epost=${encodeURIComponent(epost)}`;
+    const fornamn = escapeHtml(String(data.namn || "").split(" ")[0]);
+    const html = `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#17191B;max-width:560px">
+<p>Hej ${fornamn}!</p>
+<p>Din plats på UGL vecka ${escapeHtml(String(data.vecka || ""))}, ${escapeHtml(String(data.period || ""))} på ${escapeHtml(String(data.kursgard || ""))} är reserverad.</p>
+<p>Fyll i fakturauppgifter och det praktiska så är platsen bokad. Det tar ett par minuter.</p>
+<p><a href="${lank}" style="display:inline-block;background:#17191B;color:#fff;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:bold">Bekräfta min plats</a></p>
+<p>Frågor? Svara på det här mejlet eller ring ${SITE.phone}.</p>
+<p>Vänliga hälsningar<br>UGL Sverige</p></div>`;
+    jobs.push(
+      fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ from, to: epost, reply_to: process.env.FORM_TO_EMAIL || SITE.email, subject: "Din plats på UGL är reserverad", html }),
+      }).catch((e) => console.error("resend kund", e))
     );
   }
 
