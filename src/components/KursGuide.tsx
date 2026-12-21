@@ -115,7 +115,7 @@ export function KursGuide({ kurser, start }: Props) {
                   {i === 0 && <span className="fkort__badge">Vårt förslag</span>}
                   <KursgardBild kursgard={k.kursgard} hojd={150} rund={false} />
                   <div className="fkort__in">
-                    <span className="fkort__varfor">{varfor(k, u)}</span>
+                    <span className="fkort__varfor">{i === 0 ? varfor(k, u) : "Alternativ att jämföra med"}</span>
                     <span className="kort__vecka">Vecka {k.vecka} · {formatPeriod(k.start, k.slut)}</span>
                     <h3 className="kort__namn">{k.kursgard}</h3>
                     <span className="kort__ort">{k.ort}{k.handledare.length ? ` · ${k.handledare.join(" och ")}` : ""}</span>
