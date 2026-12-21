@@ -465,3 +465,5 @@ h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
   .vrad__tid { flex: 1 1 auto; }
   .vrad__plats { flex: 1 1 100%; order: 3; }
 }
+.vrad__tid { flex: 0 0 255px; }
+.vrad__tid b { font-variant-numeric: tabular-nums; font-size: 16px; }

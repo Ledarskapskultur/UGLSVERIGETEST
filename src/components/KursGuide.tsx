@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Kurs } from "@/data/kurser";
 import { formatKr, formatPeriod } from "@/data/kurser";
 import { GUIDE_REGIONER, guideRegion, regionNamn, type GuideRegion } from "@/lib/region";
-import { NAR_VAL, VIKTIGAST_VAL, kortPeriod, filtrera, initial, topp3, varfor, type Nar, type Urval, type Viktigast } from "@/lib/urval";
+import { NAR_VAL, VIKTIGAST_VAL, filtrera, initial, topp3, varfor, type Nar, type Urval, type Viktigast } from "@/lib/urval";
 import { Delning } from "./Delning";
 import { UglBrevet } from "./UglBrevet";
 import { KursgardBild, KursgardInfo, KursgardMini } from "./Kursgard";
@@ -166,7 +166,7 @@ function AllaVeckor({ kurser, start, onVald, vald, tillbaka }: { kurser: Kurs[];
         {lista.map((k) => (
           <li key={k.id} id={k.id} className="vrad">
             <KursgardMini kursgard={k.kursgard} />
-            <span className="vrad__tid"><span>v. {k.vecka}</span><b>{kortPeriod(k.start, k.slut)}</b></span>
+            <span className="vrad__tid"><span>v. {k.vecka}</span><b>{k.start} - {k.slut}</b></span>
             <span className="vrad__plats"><b>{k.kursgard}</b><span>{k.ort}</span></span>
             <span className="vrad__pris"><b>{formatKr(k.totalpris)}</b><span>exkl. moms</span></span>
             <span className={`status${k.status === "F" ? " status--full" : ""}`}>{k.status === "L" ? "Lediga platser" : "Fullbokad"}</span>
