@@ -30,18 +30,6 @@ export const metadata: Metadata = {
   openGraph: { title: "Vad är UGL?", description: BESKRIVNING, url: absUrl("/vad-ar-ugl"), type: "article" },
 };
 
-const INNEHALL: [string, string][] = [
-  ["sammanfattning", "Vad UGL är"],
-  ["nar-det-fungerar", "När det fungerar"],
-  ["varfor", "Varför UGL"],
-  ["for-vem", "För vem"],
-  ["omraden", "Områden"],
-  ["nytta", "Nytta efteråt"],
-  ["undrar", "Det du undrar"],
-  ["bakom", "Vem står bakom"],
-  ["fragor", "Vanliga frågor"],
-];
-
 const FUNGERAR = [
   "Alla kommer till tals, även den som vill tänka först.",
   "Ni kan vara oense och ändå arbeta bra ihop.",
@@ -138,10 +126,6 @@ export default function VadArUgl() {
           </div>
         </div>
       </header>
-
-      <nav className="pg-hopp" aria-label="Innehåll på sidan">
-        <ul className="pg-in">{INNEHALL.map(([id, t]) => <li key={id}><a href={`#${id}`}>{t}</a></li>)}</ul>
-      </nav>
 
       <section className="pg-ord" id="sammanfattning">
         <div className="pg-in">

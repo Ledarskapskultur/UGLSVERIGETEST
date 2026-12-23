@@ -39,9 +39,6 @@ body:has(.pg) { --font-sans: "geist", system-ui, sans-serif; --font-display: var
 .pg-fakta { border-top: 2px solid #FFFFFF; align-self: start; }
 .pg-fakta > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .42); }
 .pg-fakta dt { font-weight: 600; } .pg-fakta dd { margin: 0; }
-.pg-hopp { border-bottom: 1px solid var(--linje); display: none; }
-.pg-hopp ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 18px; font-size: 15px; }
-.pg-hopp a { display: block; padding: 18px 0; color: var(--mut); text-underline-offset: 6px; } .pg-hopp a:hover { color: var(--k); text-decoration: underline; }
 
 /* 2. Vad UGL är och syftar till */
 .pg-ord { background: var(--dim1); padding-block: clamp(72px, 7.8vw, 112px); }
@@ -153,7 +150,6 @@ body:has(.pg) { --font-sans: "geist", system-ui, sans-serif; --font-display: var
   .pg-kallor .pg-in { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); }
   .pg-slut ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (min-width: 1180px) { .pg-hopp { display: block; } }
 @media (max-width: 899px) { .pg-hero h1 { letter-spacing: -0.065em; margin-bottom: 36px; } .pg-undrar__text { max-width: 720px; } }
 @media (prefers-reduced-motion: reduce) { .pg-kn { transition: none; } }
 
