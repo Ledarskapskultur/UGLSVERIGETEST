@@ -124,7 +124,6 @@ export default function VadArUgl() {
             <div><h3>Vad det är</h3><p>UGL är en utbildning på fem dagar. Där får du möjlighet att se hur du själv, gruppen och ledarskapet hänger ihop. Ni är 8 till 12 deltagare som inte känner varandra, och två certifierade handledare leder kursen.</p></div>
             <div><h3>Vad det syftar till</h3><p>Du ska förstå dig själv och andra bättre, och kunna använda det i de grupper du är med i. Det gäller vare sig du är chef eller inte.</p></div>
           </div>
-          <h3 className="pg-led">Vad orden i namnet betyder</h3>
           <div className="pg-tre">
             <div><h3>Utveckling</h3><p>Du ser dina egna beteenden tydligare och kan välja hur du agerar.</p></div>
             <div><h3>Grupp</h3><p>Du förstår hur människor påverkar varandra och vad som hjälper ett samarbete.</p></div>
@@ -135,8 +134,8 @@ export default function VadArUgl() {
 
       <section className="pg-varfor" id="varfor">
         <div className="pg-in pg-varfor__topp">
-          <h2 className="pg-h2">Du påverkar gruppen, och gruppen påverkar dig</h2>
-          <p>Det är tanken som UGL bygger på. Ju bättre du ser hur det går till, desto lättare blir det att välja hur du vill agera.</p>
+          <h2 className="pg-h2">Tanken bakom UGL</h2>
+          <p>Du påverkar gruppen du är i, och gruppen påverkar dig. Ju bättre du ser det, desto lättare blir det att välja hur du vill agera.</p>
         </div>
         <figure>
           <div className="pg-modell">
@@ -148,15 +147,15 @@ export default function VadArUgl() {
         </figure>
         <div className="pg-in"><div className="pg-djup">
           <div>
-            <h3>Så läser du figuren</h3>
-            <p>Du tar med dig erfarenheter, vanor och kunskaper in i varje grupp. Gruppen har sina egna vanor, och läget kan vara lugnt eller pressat. Däremellan finns det du gör: hur du lyssnar, frågar, säger ifrån och tar ansvar.</p>
+            <h3>Vad som påverkar hur du agerar</h3>
+            <p>Du tar med dig erfarenheter, vanor och kunskaper in i varje grupp. Gruppen har sina egna vanor, och läget kan vara lugnt eller pressat. Allt det påverkar hur du lyssnar, frågar, säger ifrån och tar ansvar.</p>
           </div>
           <div>
-            <h3>Varför just beteenden?</h3>
+            <h3>Varför UGL handlar om beteenden</h3>
             <p>Vem du är går sällan att byta ut, och läget kan du inte alltid välja. Ett beteende kan du däremot pröva, se vad det leder till och justera. Därför går det att bli bättre på att samarbeta och leda, var du än börjar.</p>
           </div>
         </div></div>
-        <h3 className="pg-in pg-led">Vad det kan ge dig i olika roller</h3>
+        <h3 className="pg-in pg-led">Användbart i alla roller</h3>
         <div className="pg-in pg-tre pg-roller">
           <div><h3>Som gruppmedlem</h3><p>Du bidrar mer medvetet. Du säger vad du menar och lyssnar på vad andra menar.</p></div>
           <div><h3>Som medarbetare</h3><p>Du tar ansvar för mer än din egen uppgift. Du stöttar kollegor och chef, och tar upp det som skaver.</p></div>
@@ -219,7 +218,7 @@ export default function VadArUgl() {
       <section className="pg-nytta" id="nytta">
         <div className="pg-in">
           <div>
-            <h2 className="pg-h2">Vad du tar med dig hem</h2>
+            <h2 className="pg-h2">Nytta efter kursen</h2>
             <p className="pg-ingress">Skillnaden ska märkas i din vardag. Det här vill kursen ge dig:</p>
             <ul>
               <li>Du tar upp saker medan de fortfarande är små.</li>
@@ -228,7 +227,7 @@ export default function VadArUgl() {
               <li>Du känner igen dina egna reaktioner och kan välja hur du agerar.</li>
             </ul>
             <p>En kurs gör inte jobbet åt dig. Det du lär dig behöver användas hemma i din egen grupp, gärna med stöd av din chef och dina kollegor.</p>
-            <h3>Så håller du det levande</h3>
+            <h3>Så använder du det på jobbet</h3>
             <p>Berätta för din chef och en kollega vad du vill öva på. Välj en sak och en situation som återkommer, till exempel veckomötet. Be om återkoppling efter några veckor. En liten sak som blir av ger ofta mer än många goda föresatser.</p>
           </div>
           <div className="pg-studie">
