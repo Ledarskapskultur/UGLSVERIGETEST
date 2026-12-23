@@ -43,10 +43,10 @@ body:has(.pg) { --font-sans: "geist", system-ui, sans-serif; --font-display: var
 /* 2. Vad UGL är och syftar till */
 .pg-ord { background: var(--dim1); padding-block: clamp(72px, 7.8vw, 112px); }
 .pg-ord__text { display: grid; gap: 22px 80px; margin-top: clamp(28px, 3.2vw, 44px); font-size: clamp(20px, 1.6vw, 23px); line-height: 1.5; letter-spacing: -0.012em; }
-.pg-ord__text strong { font-weight: 600; }
 .pg-ord .pg-tre { margin-top: clamp(48px, 5vw, 72px); }
 .pg-ord .pg-tre > div { border-top: 2px solid var(--k); padding-top: 18px; }
-.pg-ord h3 { font-size: clamp(34px, 3.1vw, 44px); line-height: 1; letter-spacing: -0.05em; margin-bottom: 12px; }
+.pg-ord__text h3 { font-size: inherit; line-height: inherit; letter-spacing: -0.02em; margin-bottom: 6px; }
+.pg-ord .pg-tre h3 { font-size: clamp(34px, 3.1vw, 44px); line-height: 1; letter-spacing: -0.05em; margin-bottom: 12px; }
 .pg-ord .pg-tre p { max-width: 21em; color: var(--mut); }
 
 /* 3. När en grupp fungerar, och exempel */

@@ -131,8 +131,8 @@ export default function VadArUgl() {
         <div className="pg-in">
           <h2 className="pg-h2">Vad UGL är och syftar till</h2>
           <div className="pg-ord__text">
-            <p>UGL står för Utveckling av grupp och ledare. Det är en utbildning från Försvarshögskolan om hur människor påverkar varandra i grupp. Du går den under fem dagar, tillsammans med 7 till 11 andra och två certifierade handledare.</p>
-            <p><strong>Syftet är att du ska bli effektivare som gruppmedlem, medarbetare och ledare.</strong> Du lär dig mer om dig själv, om hur grupper fungerar och om ledarskap. Det gäller vare sig du är chef eller inte.</p>
+            <div><h3>Vad det är</h3><p>Under fem dagar får du möjlighet att se hur du själv, gruppen och ledarskapet hänger ihop. Ni är 8 till 12 deltagare som inte känner varandra, och två certifierade handledare leder kursen.</p></div>
+            <div><h3>Vad det syftar till</h3><p>Du ska förstå dig själv och andra bättre, och kunna använda det i de grupper du är med i. Det gäller vare sig du är chef eller inte.</p></div>
           </div>
           <div className="pg-tre">
             <div><h3>Utveckling</h3><p>Du ser dina egna beteenden tydligare och kan välja hur du agerar.</p></div>
