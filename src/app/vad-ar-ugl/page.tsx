@@ -109,11 +109,7 @@ export default function VadArUgl() {
             <div>
               <p className="pg-etikett">Utveckling av grupp och ledare</p>
               <p className="pg-hero__text">UGL står för Utveckling av grupp och ledare. Det är en utbildning från Försvarshögskolan om hur människor påverkar varandra i grupp. Syftet är att du ska bli effektivare som gruppmedlem, medarbetare och ledare.</p>
-              <div className="pg-knappar">
-                <Link href="/kurser" className="pg-kn pg-kn--ljus">Se kursveckorna</Link>
-                <a href="#prata" className="pg-kn pg-kn--linje">Prata med en handledare</a>
-              </div>
-              <p className="pg-skribent">Av <a href="#skribent">{SITE.person}</a>, UGL-handledare. Uppdaterad {UPPDATERAD}. 7 minuters läsning.</p>
+              <p className="pg-skribent">Av <a href="#skribent">{SITE.person}</a>, UGL-handledare. Uppdaterad {UPPDATERAD}. 10 minuters läsning.</p>
             </div>
             <dl className="pg-fakta">
               <div><dt>Längd</dt><dd>Fem dagar i följd, måndag till fredag</dd></div>
@@ -148,6 +144,17 @@ export default function VadArUgl() {
           <p className="pg-ingress">Många har någon gång varit med i en grupp där samarbetet var lätt. Det märks i det lilla.</p>
           <ul>{FUNGERAR.map((t) => <li key={t}>{t}</li>)}</ul>
           <p className="pg-igen__slut">Sådana grupper formas av hur människorna i dem möter varandra. Det går att förstå och att öva på, och det är vad UGL handlar om.</p>
+          <div className="pg-djup">
+            <div>
+              <h3>Ordet fördelas</h3>
+              <p>Forskaren Anita Woolley och hennes kollegor lät 699 personer lösa uppgifter i små grupper. Hur väl en grupp klarade sig hängde inte starkt ihop med hur smarta deltagarna var var för sig. Det hängde mer ihop med att ordet fördelades jämnt och att människorna i gruppen kunde läsa av varandra.</p>
+            </div>
+            <div>
+              <h3>Det är tryggt att fråga</h3>
+              <p>Forskaren Amy Edmondson undersökte 51 arbetslag i ett företag. Där det kändes tryggt att fråga, be om hjälp och ta upp misstag lärde sig arbetslagen mer. Hon kallar det psykologisk trygghet, och det märktes också i hur väl arbetet gick.</p>
+            </div>
+          </div>
+          <p className="pg-vid"><b>Läs vidare</b><Link href="/blogg/vad-ar-gruppdynamik">Vad är gruppdynamik?</Link></p>
         </div>
       </section>
 
@@ -171,6 +178,16 @@ export default function VadArUgl() {
           </div>
           <figcaption className="pg-in">Bakom kursen finns Försvarshögskolans ledarskapsmodell, som bygger på forskning. Den säger i korthet att ledarskap är beteenden. Förenklad figur av UGL Sverige, efter Larsson, Lundin och Zander (2023).</figcaption>
         </figure>
+        <div className="pg-in"><div className="pg-djup">
+          <div>
+            <h3>Så läser du figuren</h3>
+            <p>Du tar med dig erfarenheter, vanor och kunskaper in i varje grupp. Gruppen har sina egna vanor, och läget kan vara lugnt eller pressat. Däremellan finns det du gör: hur du lyssnar, frågar, säger ifrån och tar ansvar.</p>
+          </div>
+          <div>
+            <h3>Varför just beteenden?</h3>
+            <p>Vem du är går sällan att byta ut, och läget kan du inte alltid välja. Ett beteende kan du däremot pröva, se vad det leder till och justera. Därför går det att bli bättre på att samarbeta och leda, var du än börjar.</p>
+          </div>
+        </div></div>
         <div className="pg-in pg-tre pg-roller">
           <div><h3>Som gruppmedlem</h3><p>Du bidrar mer medvetet. Du säger vad du menar och lyssnar på vad andra menar.</p></div>
           <div><h3>Som medarbetare</h3><p>Du tar ansvar för mer än din egen uppgift. Du stöttar kollegor och chef, och tar upp det som skaver.</p></div>
@@ -194,11 +211,12 @@ export default function VadArUgl() {
             <h2 className="pg-h2">Vem är UGL till för?</h2>
             <p className="pg-ingress">För dig som arbetar med andra. Du behöver inte vara chef. I samma grupp kan det finnas en specialist, en nybliven chef och någon som har lett i tjugo år.</p>
             <h3>Medarbetare och specialist</h3>
-            <p>Du vill samarbeta bättre, våga säga ifrån och förstå varför vissa möten skaver.</p>
+            <p>Du vill samarbeta bättre, våga säga ifrån och förstå varför vissa möten skaver. Det du kan kommer till nytta först när det når fram till andra.</p>
             <h3>Ny chef eller projektledare</h3>
-            <p>Du har fått ansvar för en grupp och vill stå tryggt i rollen.</p>
+            <p>Du har fått ansvar för en grupp och vill stå tryggt i rollen. Det kan vara ovant att leda människor som nyss var dina kollegor.</p>
             <h3>Erfaren chef</h3>
-            <p>Du har lett länge och vill se på ditt ledarskap med nya ögon.</p>
+            <p>Du har lett länge och vill se på ditt ledarskap med nya ögon. Med åren blir vanorna starka, och det är sällan någon berättar hur de märks för andra.</p>
+            <p className="pg-vid"><b>Läs vidare</b><Link href="/blogg/maste-man-vara-chef-for-att-ga-ugl">Måste man vara chef för att gå UGL?</Link></p>
           </div>
           <div className="pg-vanta">
             <h3>När är det bättre att vänta?</h3>
@@ -213,13 +231,13 @@ export default function VadArUgl() {
       <section className="pg-omraden" id="omraden">
         <div className="pg-in">
           <h2 className="pg-h2">Vad handlar kursen om?</h2>
-          <p className="pg-ingress">Kursen rör sig inom områden som hänger ihop, precis som de gör på jobbet.</p>
+          <p className="pg-ingress">Kursen rör sig inom områden som hänger ihop, precis som de gör på jobbet. Till varje område finns en fråga att fundera på redan nu.</p>
         </div>
         <div className="pg-plattor">
-          <div><h3>Självkännedom</h3><p>Vad som styr hur du agerar, och vad det betyder för andra.</p></div>
-          <div><h3>Kommunikation</h3><p>Att säga det du menar, och att ge och ta emot feedback som går att använda.</p></div>
-          <div><h3>Gruppen</h3><p>Hur roller, normer, konflikter och beslut påverkar ett samarbete.</p></div>
-          <div><h3>Ledarskap</h3><p>Hur olika sätt att leda påverkar människor och resultat.</p></div>
+          <div><h3>Självkännedom</h3><p>Vad som styr hur du agerar, och vad det betyder för andra.</p><p className="pg-fraga">Vad gör du när du blir pressad?</p></div>
+          <div><h3>Kommunikation</h3><p>Att säga det du menar, och att ge och ta emot feedback som går att använda.</p><p className="pg-fraga">När sa du senast vad du tyckte, så att det gick fram?</p></div>
+          <div><h3>Gruppen</h3><p>Hur roller, normer, konflikter och beslut påverkar ett samarbete.</p><p className="pg-fraga">Vem hörs mest i din grupp, och vem saknar du?</p></div>
+          <div><h3>Ledarskap</h3><p>Hur olika sätt att leda påverkar människor och resultat.</p><p className="pg-fraga">Vem leder när chefen inte är i rummet?</p></div>
         </div>
       </section>
 
@@ -235,6 +253,8 @@ export default function VadArUgl() {
               <li>Du känner igen dina egna reaktioner och kan välja hur du agerar.</li>
             </ul>
             <p>En kurs gör inte jobbet åt dig. Det du lär dig behöver användas hemma i din egen grupp, gärna med stöd av din chef och dina kollegor.</p>
+            <h3>Så tar du med dig det hem</h3>
+            <p>Berätta för din chef och en kollega vad du vill öva på. Välj en sak och en situation som återkommer, till exempel veckomötet. Be om återkoppling efter några veckor. En liten sak som blir av ger ofta mer än många goda föresatser.</p>
           </div>
           <div className="pg-studie">
             <h3>Vad forskningen säger</h3>
@@ -260,6 +280,7 @@ export default function VadArUgl() {
               <p><strong>{u.slut}</strong></p>
             </div>
           ))}
+          <p className="pg-vid"><b>Läs vidare</b><Link href="/blogg/varfor-gar-ugl-i-framlingsgrupp">Varför går UGL i främlingsgrupp?</Link></p>
         </div>
       </section>
 
@@ -272,13 +293,26 @@ export default function VadArUgl() {
             <li><b>2000</b>Försvarshögskolan tar över ansvaret för kursen.</li>
             <li><b>2022</b>Den senaste större omarbetningen görs.</li>
           </ol>
-          <p className="pg-bakom__vi">UGL Sverige är inte en del av Försvarshögskolan. Vi samlar öppna kursveckor från flera arrangörer och hjälper dig att hitta en som passar. <Link href="/om-oss">Så arbetar vi</Link></p>
+          <div className="pg-djup">
+            <div>
+              <h3>Forskningen bakom</h3>
+              <p>Försvarshögskolan använder samma ledarskapsmodell i UGL och i kursen Utvecklande ledarskap. Den beskrivs av Larsson, Lundin och Zander i boken Ledarskapsmodellen 2.0 från 2023.</p>
+            </div>
+            <div>
+              <h3>Vår roll</h3>
+              <p>UGL Sverige är inte en del av Försvarshögskolan. Vi samlar öppna kursveckor från flera arrangörer och hjälper dig att hitta en som passar. <Link href="/om-oss">Så arbetar vi</Link></p>
+            </div>
+          </div>
         </div>
       </section>
 
       <section className="pg-infor" id="infor-beslutet">
+        <div className="pg-infor__text">
+          <h2 className="pg-h2">Så förbereder du dig</h2>
+          <p>Du behöver inga förkunskaper. Det som hjälper mest är att du kan vara med på riktigt. Ordna så att någon täcker för dig på jobbet, och berätta hemma att du är svårare att nå den här veckan. Fundera också på vad du vill få ut av kursen.</p>
+        </div>
         <div className="pg-blad">
-          <h2>Fråga dig själv innan du bokar</h2>
+          <h3>Fråga dig själv innan du bokar</h3>
           {["Vad vill jag bli bättre på när jag arbetar med andra?", "I vilken grupp skulle det göra störst skillnad?", "Kan jag vara med hela veckan, utan att jobba vid sidan av?", "Är jag i balans just nu?", "Vem kan stötta mig när jag kommer hem?"].map((t) => (
             <label key={t}><input type="checkbox" /><span>{t}</span></label>
           ))}
@@ -289,7 +323,9 @@ export default function VadArUgl() {
       <section className="pg-fragor" id="fragor">
         <div className="pg-in">
           <h2 className="pg-h2">Vanliga frågor</h2>
-          <div>{FRAGOR.map(([q, a], i) => <details key={q} open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
+          <div>{FRAGOR.map(([q, a], i) => <details key={q} open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}
+            <p className="pg-vid"><b>Läs vidare</b><Link href="/blogg/vad-ingar-i-priset-pa-en-ugl-kurs">Vad ingår i priset på en UGL-kurs?</Link></p>
+          </div>
         </div>
       </section>
 
@@ -306,25 +342,16 @@ export default function VadArUgl() {
         </div>
       </section>
 
-      <section className="pg-prata" id="prata">
-        <div className="pg-in">
-          <div>
-            <h2 className="pg-h2">Möt en handledare innan du bestämmer dig</h2>
-            <p className="pg-ingress">Ett öppet webinar online på 30 minuter, utan kostnad. Du får veta mer om UGL och kan ställa dina frågor, även anonymt i chatten.</p>
-            <p>Anmäl dig så får du datum för nästa tillfälle.</p>
-          </div>
-          <div className="pg-form"><Formular typ="webinar" knapp="Anmäl mig" not="Vi mejlar dig datum och länk. Adressen används bara till det." tack="Tack. Vi mejlar dig datum och länk till nästa webinar." /></div>
-        </div>
-      </section>
-
       <section className="pg-kallor" aria-label="Källor, skribent och mer läsning">
         <div className="pg-in">
           <div>
             <h2>Källor</h2>
             <ul>
               <li>Försvarshögskolan, information om UGL. <a href="https://www.fhs.se" rel="noopener">fhs.se</a></li>
+              <li>Edmondson, A. (1999). <a href="https://doi.org/10.2307/2666999" rel="noopener">Psychological safety and learning behavior in work teams</a>. Administrative Science Quarterly, 44(2), 350–383.</li>
               <li>Larsson, G., Lundin, J. och Zander, A. (2023). Ledarskapsmodellen 2.0. Studentlitteratur.</li>
               <li>Sandahl, C., Larsson, G., Lundin, J. och Söderhjelm, T. M. (2019). <a href="https://doi.org/10.1108/LODJ-09-2018-0324" rel="noopener">The experiential understanding group-and-leader managerial course: long-term follow-up</a>. Leadership &amp; Organization Development Journal, 40(2), 151–162.</li>
+              <li>Woolley, A. W., Chabris, C. F., Pentland, A., Hashmi, N. och Malone, T. W. (2010). <a href="https://doi.org/10.1126/science.1193147" rel="noopener">Evidence for a collective intelligence factor in the performance of human groups</a>. Science, 330(6004), 686–688.</li>
             </ul>
           </div>
           <div id="skribent">
@@ -351,6 +378,13 @@ export default function VadArUgl() {
             <li><b>Skriv</b><span>Ställ din fråga, så svarar vi.</span><a href={`mailto:${SITE.email}`} className="pg-kn pg-kn--linje">Mejla oss</a></li>
             <li><b>Ring</b><span>Prata med oss om vad som passar dig.</span><a href={`tel:${SITE.phoneIntl}`} className="pg-kn pg-kn--linje">{SITE.phone}</a></li>
           </ul>
+          <details className="pg-webb" id="prata">
+            <summary>Vill du höra mer först? Anmäl dig till ett öppet webinar med en handledare</summary>
+            <div>
+              <p>Det är online, tar 30 minuter och kostar inget. Du kan ställa dina frågor, även anonymt i chatten. Anmäl dig så får du datum för nästa tillfälle.</p>
+              <div className="pg-form"><Formular typ="webinar" knapp="Anmäl mig" not="Vi mejlar dig datum och länk. Adressen används bara till det." tack="Tack. Vi mejlar dig datum och länk till nästa webinar." /></div>
+            </div>
+          </details>
           <p className="pg-foto">Foto: <a href="https://commons.wikimedia.org/wiki/File:Landvettersj%C3%B6n_in_the_afternoon.jpg" rel="noopener">Landvettersjön</a>, Mart de Groot, <a href="https://creativecommons.org/licenses/by/4.0/deed.sv" rel="noopener">CC BY 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Skeviks_naturreservat_1.jpg" rel="noopener">Skeviks naturreservat</a>, Niklas Henriksson, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.sv" rel="noopener">CC BY-SA 4.0</a>. Bilderna är beskurna och mörkare än originalen.</p>
         </div>
       </section>
