@@ -34,7 +34,6 @@ body:has(.pg) { --font-sans: "geist", system-ui, sans-serif; --font-display: var
 .pg-hero__rad { display: grid; gap: 40px 64px; }
 .pg-etikett { font-weight: 600; font-size: 19px; }
 .pg-hero__text { font-size: 23px; line-height: 1.45; letter-spacing: -0.015em; margin-top: 18px !important; }
-.pg-knappar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .pg-skribent { font-size: 15px; margin-top: 22px !important; }
 .pg-fakta { border-top: 2px solid #FFFFFF; align-self: start; }
 .pg-fakta > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .42); }
@@ -49,15 +48,6 @@ body:has(.pg) { --font-sans: "geist", system-ui, sans-serif; --font-display: var
 .pg-ord .pg-tre h3 { font-size: clamp(34px, 3.1vw, 44px); line-height: 1; letter-spacing: -0.05em; margin-bottom: 12px; }
 .pg-ord .pg-tre p { max-width: 21em; color: var(--mut); }
 
-/* 3. När en grupp fungerar, och exempel */
-.pg-igen { padding-block: clamp(80px, 8.4vw, 120px); }
-.pg-igen ul { display: grid; gap: 36px 80px; margin: clamp(40px, 4.6vw, 64px) 0 0; font-size: clamp(27px, 2.5vw, 36px); line-height: 1.16; font-weight: 500; letter-spacing: -0.04em; }
-.pg-igen li { max-width: 16.5em; text-wrap: balance; }
-.pg-igen__slut { margin-top: clamp(40px, 4.6vw, 64px) !important; font-size: 21px; line-height: 1.5; color: var(--mut); max-width: 34em; }
-.pg-exempel { background: var(--dim3); padding-block: 60px; }
-.pg-exempel .pg-in { display: grid; gap: 10px 40px; } .pg-exempel b { font-weight: 600; padding-top: 6px; }
-.pg-exempel p { font-size: clamp(21px, 2vw, 28px); line-height: 1.38; letter-spacing: -0.025em; }
-
 /* 4. Varför, med figuren från kant till kant */
 .pg-varfor { background: var(--k); color: #FFFFFF; padding-block: clamp(80px, 7.8vw, 112px); }
 .pg-varfor__topp { text-align: center; } .pg-varfor__topp h2 { max-width: 13em; margin-inline: auto; } .pg-varfor__topp p { font-size: 21px; line-height: 1.5; max-width: 33em; margin: 24px auto 0; color: var(--pajord); }
@@ -67,11 +57,9 @@ body:has(.pg) { --font-sans: "geist", system-ui, sans-serif; --font-display: var
 .pg-modell > :nth-child(1) { background: var(--k2); } .pg-modell > :nth-child(2) { background: #FFFFFF; color: var(--k); } .pg-modell > :nth-child(3) { background: var(--mut); }
 .pg-varfor figcaption { font-size: 16px; line-height: 1.5; color: var(--pajord); margin-top: 32px; text-align: center; }
 .pg-roller { margin-top: 72px; } .pg-roller h3 { font-size: 26px; line-height: 1.15; letter-spacing: -0.035em; margin-bottom: 10px; } .pg-roller p { color: var(--pajord); }
-.pg-ul { padding-block: 44px; } .pg-ul .pg-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 40px; }
-.pg-ul h2 { font-size: 21px; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 4px; } .pg-ul p { max-width: 36em; color: var(--mut); }
 
 /* 5. För vem */
-.pg-vem { background: var(--dim1); }
+.pg-vem { background: var(--dim3); }
 .pg-vem .pg-in { display: grid; gap: 56px 88px; padding-block: clamp(80px, 8vw, 112px); }
 .pg-vem__text h3 { font-size: clamp(27px, 2.4vw, 34px); line-height: 1.1; letter-spacing: -0.045em; margin: 38px 0 6px; } .pg-vem__text h3 + p { color: var(--mut); max-width: 30em; }
 .pg-vanta { background: var(--k2); color: #FFFFFF; padding: clamp(28px, 3.4vw, 48px); align-self: end; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
@@ -89,7 +77,6 @@ body:has(.pg) { --font-sans: "geist", system-ui, sans-serif; --font-display: var
 .pg-nytta ul { margin: 28px 0; font-size: 21px; line-height: 1.4; } .pg-nytta li { position: relative; padding: 9px 0 9px 36px; }
 .pg-nytta li::before { content: ""; position: absolute; left: 3px; top: 15px; width: 8px; height: 15px; border: solid var(--k); border-width: 0 3px 3px 0; transform: rotate(42deg); }
 .pg-studie { background: #FFFFFF; padding: clamp(28px, 3.4vw, 48px); align-self: start; } .pg-studie h3 { font-size: 21px; letter-spacing: -0.02em; }
-.pg-studie dl { margin: 24px 0; display: grid; gap: 22px; } .pg-studie dl > div { display: flex; flex-direction: column-reverse; } .pg-studie dd { margin: 0; font-weight: 600; font-size: clamp(72px, 7.6vw, 108px); line-height: 0.9; letter-spacing: -0.07em; font-variant-numeric: tabular-nums; } .pg-studie dt { margin-top: 8px; }
 .pg-studie .pg-lank { margin-top: 10px; }
 
 /* 8. Det du undrar */
@@ -100,15 +87,14 @@ body:has(.pg) { --font-sans: "geist", system-ui, sans-serif; --font-display: var
 
 /* 9. Vem står bakom */
 .pg-bakom { background: var(--dim1); padding-block: clamp(80px, 8vw, 112px); }
-.pg-bakom ol { list-style: none; padding: 0; margin: 64px 0 !important; } .pg-bakom li { max-width: 18em; }
+.pg-vilka { margin-top: 56px; } .pg-vilka > div { border-top: 2px solid var(--k); padding-top: 18px; } .pg-vilka h3 { font-size: 26px; line-height: 1.15; letter-spacing: -0.035em; margin-bottom: 10px; } .pg-vilka a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.pg-bakom ol { list-style: none; padding: 0; margin: 72px 0 0 !important; } .pg-bakom li { max-width: 18em; }
 .pg-bakom b { display: block; font-weight: 600; font-size: clamp(72px, 8vw, 116px); line-height: 0.9; letter-spacing: -0.075em; margin-bottom: 16px; font-variant-numeric: tabular-nums; }
-.pg-bakom__vi { max-width: 38em; } .pg-bakom__vi a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
-/* 10. Blad att fylla i */
-.pg-infor { background: var(--dim3); padding: clamp(56px, 7.2vw, 104px) 20px; }
-.pg-blad { background: #FFFFFF; max-width: 820px; margin-inline: auto; padding: clamp(26px, 4.6vw, 64px); font-size: 20px; line-height: 1.45; }
-.pg-blad h3 { font-size: clamp(32px, 3.2vw, 46px); line-height: 1.05; letter-spacing: -0.045em; margin-bottom: 20px; }
-.pg-blad label { display: flex; gap: 14px; align-items: flex-start; padding: 10px 0; cursor: pointer; } .pg-blad input { width: 24px; height: 24px; margin: 2px 0 0; flex: 0 0 24px; accent-color: var(--k); } .pg-blad p { margin-top: 20px; color: var(--mut); }
+
+/* 10. Förberedelser */
+.pg-infor { background: var(--dim3); padding-block: clamp(80px, 8vw, 112px); } .pg-infor .pg-ingress { color: var(--k); }
+.pg-infor ul { margin-top: 48px; background: #FFFFFF; } .pg-infor li { display: grid; gap: 4px 40px; padding: 26px clamp(24px, 3vw, 40px); } .pg-infor li + li { border-top: 1px solid var(--linje); } .pg-infor h3 { font-size: 26px; line-height: 1.2; letter-spacing: -0.035em; } .pg-infor li p { font-size: 20px; line-height: 1.5; }
 
 /* 11. Vanliga frågor */
 .pg-fragor { padding-block: clamp(80px, 8vw, 112px); } .pg-fragor .pg-in > div { max-width: 900px; margin: 44px auto 0; border-top: 1px solid var(--k); } .pg-fragor .pg-h2 { text-align: center; }
@@ -118,14 +104,16 @@ body:has(.pg) { --font-sans: "geist", system-ui, sans-serif; --font-display: var
 /* 12. En fråga att ta med sig */
 .pg-korthet { background: var(--k2); color: #FFFFFF; padding-block: clamp(80px, 8vw, 112px) 72px; }
 .pg-korthet h2 { font-size: 19px; line-height: 1.4; } .pg-korthet h2 + p { font-size: clamp(38px, 5.4vw, 80px); line-height: 1; font-weight: 500; letter-spacing: -0.055em; margin-top: 20px; max-width: 14.5em; }
-.pg-korthet h3 { font-size: 19px; margin: 80px 0 14px; } .pg-korthet ul { gap: 14px 40px; color: var(--pajord); }
+
+.pg-studie h3 { margin-bottom: 10px; }
+.pg .pg-ord .pg-led, .pg .pg-varfor .pg-led { font-size: 21px; line-height: 1.4; letter-spacing: -0.02em; margin: clamp(48px, 5vw, 72px) 0 0; } .pg .pg-led + .pg-tre { margin-top: 20px; }
+.pg-roller > div { border-top: 1px solid var(--mut); padding-top: 18px; }
 
 /* 13. Fördjupning och länkar i avsnitten */
 .pg-djup { display: grid; gap: 32px 80px; margin-top: clamp(44px, 4.6vw, 64px); } .pg-djup h3 { font-size: 24px; line-height: 1.2; letter-spacing: -0.03em; margin-bottom: 8px; } .pg-djup p { max-width: 34em; font-size: 19px; }
 .pg-varfor .pg-djup p { color: var(--pajord); } .pg-djup a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .pg-vid { margin-top: 36px !important; } .pg-vid b { font-weight: 600; margin-right: 12px; } .pg-vid a { text-decoration: underline; text-underline-offset: 5px; padding-block: 10px; display: inline-block; }
 .pg-plattor .pg-fraga { margin-top: 14px; font-weight: 600; } .pg-nytta h3:not(.pg-studie h3) { font-size: 24px; letter-spacing: -0.03em; margin: 34px 0 8px; }
-.pg-infor__text { max-width: 820px; margin: 0 auto 48px; } .pg-infor__text p { font-size: 21px; line-height: 1.5; margin-top: 20px; }
 .pg-webb { margin-top: 64px; border-block: 1px solid rgba(255, 255, 255, .5); } .pg-webb summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; padding: 20px 0; font-weight: 600; font-size: 20px; line-height: 1.35; } .pg-webb summary::-webkit-details-marker { display: none; }
 .pg-webb summary::after { content: "+"; font-weight: 400; font-size: 30px; line-height: 0.9; } .pg-webb[open] summary::after { content: "\2212"; } .pg-webb > div { display: grid; gap: 24px 80px; padding: 8px 0 36px; } .pg-webb > div > p { max-width: 32em; } .pg-webb .pg-form { color: var(--k); }
 .pg-form { background: #FFFFFF; padding: clamp(24px, 3vw, 40px); align-self: start; } .pg-form .field label { text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 600; color: var(--k); } .pg-form .btn { border-radius: 4px; min-height: 54px; font-size: 18px; } .pg-form .field input { border-radius: 4px; border-color: #7E898C; }
@@ -144,14 +132,13 @@ body:has(.pg) { --font-sans: "geist", system-ui, sans-serif; --font-display: var
   .pg-tre { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pg-hero__rad { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pg-fakta > div { grid-template-columns: 150px minmax(0, 1fr); }
   .pg-in { padding-inline: max(32px, calc((100% - 1136px) / 2)); }
-  .pg-igen ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 80px; }
-  .pg-exempel .pg-in { grid-template-columns: 180px minmax(0, 1fr); }
   .pg-modell { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); min-height: 370px; margin-block: 100px 72px; } .pg-modell > div { padding: 40px 28px; } .pg-modell > :nth-child(2) { margin-block: -36px; }
   .pg-varfor figcaption { padding-inline: max(32px, calc((100% - 720px) / 2)); }
   .pg-vem .pg-in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .pg-plattor { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pg-plattor > div { min-height: 280px; padding: 56px 56px 60px max(32px, calc((100vw - 1136px) / 2)); display: flex; flex-direction: column; justify-content: flex-start; } .pg-plattor > :nth-child(even) { padding-inline: 56px max(32px, calc((100vw - 1136px) / 2)); }
   .pg-nytta .pg-in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .pg-undrar { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pg-undrar__bild { min-height: 0; } .pg-undrar__text { padding: 104px max(32px, calc((100vw - 1136px) / 2)) 108px 72px; }
+  .pg-infor li { grid-template-columns: 260px minmax(0, 1fr); align-items: baseline; }
   .pg-djup { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pg-webb > div { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .pg-kallor .pg-in { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); }
   .pg-slut ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
