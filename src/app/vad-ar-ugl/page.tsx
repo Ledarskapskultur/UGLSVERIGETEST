@@ -31,6 +31,7 @@ export const metadata: Metadata = {
 };
 
 const INNEHALL: [string, string][] = [
+  ["sammanfattning", "Vad UGL är"],
   ["nar-det-fungerar", "När det fungerar"],
   ["varfor", "Varför UGL"],
   ["for-vem", "För vem"],
@@ -38,7 +39,6 @@ const INNEHALL: [string, string][] = [
   ["nytta", "Nytta efteråt"],
   ["undrar", "Det du undrar"],
   ["bakom", "Vem står bakom"],
-  ["infor-beslutet", "Innan du bokar"],
   ["fragor", "Vanliga frågor"],
 ];
 
@@ -120,7 +120,7 @@ export default function VadArUgl() {
           <div className="pg-hero__rad">
             <div>
               <p className="pg-etikett">Utveckling av grupp och ledare</p>
-              <p className="pg-hero__text" id="sammanfattning">UGL står för Utveckling av grupp och ledare. Det är en utbildning från Försvarshögskolan om hur människor påverkar varandra i grupp. Syftet är att du ska bli effektivare som gruppmedlem, medarbetare och ledare.</p>
+              <p className="pg-hero__text">En utbildning från Försvarshögskolan om hur människor påverkar varandra i grupp.</p>
               <div className="pg-knappar">
                 <Link href="/kurser" className="pg-kn pg-kn--ljus">Se kursveckorna</Link>
                 <a href="#prata" className="pg-kn pg-kn--linje">Prata med en handledare</a>
@@ -143,11 +143,18 @@ export default function VadArUgl() {
         <ul className="pg-in">{INNEHALL.map(([id, t]) => <li key={id}><a href={`#${id}`}>{t}</a></li>)}</ul>
       </nav>
 
-      <section className="pg-ord" aria-label="Vad bokstäverna i UGL betyder">
-        <div className="pg-in pg-tre">
-          <div><h2>Utveckling</h2><p>Du ser dina egna beteenden tydligare och kan välja hur du agerar.</p></div>
-          <div><h2>Grupp</h2><p>Du förstår hur människor påverkar varandra och vad som hjälper ett samarbete.</p></div>
-          <div><h2>Ledare</h2><p>Du leder genom det du gör, med eller utan chefstitel.</p></div>
+      <section className="pg-ord" id="sammanfattning">
+        <div className="pg-in">
+          <h2 className="pg-h2">Vad UGL är och syftar till</h2>
+          <div className="pg-ord__text">
+            <p>UGL står för Utveckling av grupp och ledare. Det är en utbildning från Försvarshögskolan om hur människor påverkar varandra i grupp. Du går den under fem dagar, tillsammans med 7 till 11 andra och två certifierade handledare.</p>
+            <p><strong>Syftet är att du ska bli effektivare som gruppmedlem, medarbetare och ledare.</strong> Du lär dig mer om dig själv, om hur grupper fungerar och om ledarskap. Det gäller vare sig du är chef eller inte.</p>
+          </div>
+          <div className="pg-tre">
+            <div><h3>Utveckling</h3><p>Du ser dina egna beteenden tydligare och kan välja hur du agerar.</p></div>
+            <div><h3>Grupp</h3><p>Du förstår hur människor påverkar varandra och vad som hjälper ett samarbete.</p></div>
+            <div><h3>Ledare</h3><p>Du leder genom det du gör, med eller utan chefstitel.</p></div>
+          </div>
         </div>
       </section>
 

@@ -43,15 +43,19 @@ body:has(.pg) { --font-sans: "geist", system-ui, sans-serif; --font-display: var
 .pg-hopp ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 18px; font-size: 15px; }
 .pg-hopp a { display: block; padding: 18px 0; color: var(--mut); text-underline-offset: 6px; } .pg-hopp a:hover { color: var(--k); text-decoration: underline; }
 
-/* 2. Tre ord */
-.pg-ord { background: var(--dim1); padding-block: 88px; }
-.pg-ord h2 { font-size: clamp(56px, 4.6vw, 66px); line-height: 0.95; letter-spacing: -0.06em; margin-bottom: 18px; }
-.pg-ord p { max-width: 21em; color: var(--mut); }
+/* 2. Vad UGL är och syftar till */
+.pg-ord { background: var(--dim1); padding-block: clamp(72px, 7.8vw, 112px); }
+.pg-ord__text { display: grid; gap: 22px 80px; margin-top: clamp(28px, 3.2vw, 44px); font-size: clamp(20px, 1.6vw, 23px); line-height: 1.5; letter-spacing: -0.012em; }
+.pg-ord__text strong { font-weight: 600; }
+.pg-ord .pg-tre { margin-top: clamp(48px, 5vw, 72px); }
+.pg-ord .pg-tre > div { border-top: 2px solid var(--k); padding-top: 18px; }
+.pg-ord h3 { font-size: clamp(34px, 3.1vw, 44px); line-height: 1; letter-spacing: -0.05em; margin-bottom: 12px; }
+.pg-ord .pg-tre p { max-width: 21em; color: var(--mut); }
 
-/* 3. Känner du igen dig, och exempel */
+/* 3. När en grupp fungerar, och exempel */
 .pg-igen { padding-block: clamp(80px, 8.4vw, 120px); }
 .pg-igen ul { display: grid; gap: 36px 80px; margin: clamp(40px, 4.6vw, 64px) 0 0; font-size: clamp(27px, 2.5vw, 36px); line-height: 1.16; font-weight: 500; letter-spacing: -0.04em; }
-.pg-igen li { max-width: 16.5em; }
+.pg-igen li { max-width: 16.5em; text-wrap: balance; }
 .pg-igen__slut { margin-top: clamp(40px, 4.6vw, 64px) !important; font-size: 21px; line-height: 1.5; color: var(--mut); max-width: 34em; }
 .pg-exempel { background: var(--dim3); padding-block: 60px; }
 .pg-exempel .pg-in { display: grid; gap: 10px 40px; } .pg-exempel b { font-weight: 600; padding-top: 6px; }
@@ -133,6 +137,7 @@ body:has(.pg) { --font-sans: "geist", system-ui, sans-serif; --font-display: var
 .pg-foto { margin-top: 88px !important; font-size: 14px; color: var(--pajord); } .pg-foto a { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (min-width: 900px) {
+  .pg-ord__text { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pg-tre { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pg-hero__rad { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pg-fakta > div { grid-template-columns: 150px minmax(0, 1fr); }
   .pg-in { padding-inline: max(32px, calc((100% - 1136px) / 2)); }
