@@ -11,13 +11,17 @@ const LINKS = [
   { href: "/om-oss", label: "Om oss" },
 ];
 
+/** Sidor som börjar med en bild över hela bredden. Där ligger sidhuvudet på bilden. */
+const PA_BILD = ["/vad-ar-ugl"];
+
 export function Header() {
   const [open, setOpen] = useState(false);
   const path = usePathname();
+  const paBild = PA_BILD.includes(path);
   return (
-    <header className="hd2">
+    <header className={`hd2${paBild ? " hd2--bild" : ""}`}>
       <div className="hd2__in">
-        <Logo />
+        <Logo ljus={paBild} />
         <nav className="hd2__nav" aria-label="Huvudmeny">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} aria-current={path === l.href ? "page" : undefined}>{l.label}</Link>

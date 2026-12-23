@@ -1,19 +1,26 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = "Vad är UGL? Utveckling av grupp och ledare";
 
-export default function Bild() {
+export default async function Bild() {
+  const sjon = await readFile(join(process.cwd(), "src/bilder/landvettersjon.jpg"), "base64");
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", background: "#F6F3EC", color: "#17191B", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "72px 80px", fontFamily: "sans-serif" }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <div style={{ fontSize: 30, color: "#7A5A2B" }}>Utveckling av grupp och ledare</div>
-          <div style={{ fontSize: 128, fontWeight: 800, letterSpacing: -5, lineHeight: 1 }}>Vad är UGL?</div>
-          <div style={{ fontSize: 38, lineHeight: 1.35, maxWidth: 900 }}>Raka svar om syftet, vem kursen passar och det du undrar innan du bokar.</div>
+      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#14181A", color: "#FFFFFF" }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`data:image/jpeg;base64,${sjon}`} alt="" width={1200} height={852} style={{ position: "absolute", left: 0, top: -120 }} />
+        <div style={{ position: "absolute", left: 0, top: 0, width: 1200, height: 630, background: "rgba(16, 20, 22, 0.6)" }} />
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px", width: "100%" }}>
+          <div style={{ fontSize: 32 }}>UGLSverige.store</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+            <div style={{ fontSize: 156, letterSpacing: -9, lineHeight: 1 }}>Vad är UGL?</div>
+            <div style={{ fontSize: 40 }}>Utveckling av grupp och ledare</div>
+          </div>
         </div>
-        <div style={{ display: "flex", borderTop: "2px solid #17191B", paddingTop: 24, fontSize: 30 }}>UGLSverige.store</div>
       </div>
     ),
     size

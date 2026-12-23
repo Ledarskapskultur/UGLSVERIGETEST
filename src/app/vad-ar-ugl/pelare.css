@@ -1,0 +1,161 @@
+/* ============================================================
+   Pelarsidor (guider) på UGL Sverige. Eget uttryck, skilt från
+   Ledarskapskultur: Geist, grafit och dimgrått, foto i sidhuvudet.
+   Varje avsnitt har sin egen form. Två avsnitt efter varandra har
+   aldrig samma bakgrund.
+   ============================================================ */
+.pg {
+  --k: #14181A; --k2: #2A3034; --mut: #465154; --dim1: #EEF1F1; --dim2: #E1E6E6; --dim3: #C9D1D2; --linje: #D3D9DA; --pajord: #D5DADB;
+  font-family: var(--font-geist), system-ui, sans-serif; color: var(--k); background: #FFFFFF; font-size: 18px; line-height: 1.6;
+}
+/* Sidhuvud, sidfot och formulär följer samma typsnitt på den här sidan */
+body:has(.pg) { --font-sans: "geist", system-ui, sans-serif; --font-display: var(--font-sans); --font-mono: var(--font-sans); --ink: #14181A; --ink-70: #465154; --ink-15: #D3D9DA; --accent: #14181A; }
+.pg h1, .pg h2, .pg h3 { font-family: inherit; font-weight: 600; }
+.pg p, .pg dl, .pg ol, .pg figure { margin: 0; }
+.pg [id] { scroll-margin-top: 24px; }
+.pg :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.pg-in { padding-inline: max(20px, calc((100% - 1200px) / 2)); }
+.pg-h2 { font-size: clamp(40px, 5.2vw, 76px); line-height: 0.98; letter-spacing: -0.055em; }
+.pg-ingress { font-size: 21px; line-height: 1.5; color: var(--mut); max-width: 34em; }
+.pg .pg-h2 + .pg-ingress { margin-top: 22px; }
+.pg-tre { display: grid; gap: 40px; }
+.pg-lank { font-weight: 600; text-decoration: underline; text-underline-offset: 5px; padding-block: 10px; display: inline-block; }
+.pg-kn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 12px 24px; border-radius: 4px; font-weight: 600; line-height: 1.25; text-decoration: none; transition: background-color .15s, color .15s; }
+.pg-kn:hover { text-decoration: none; }
+.pg-kn--ljus { background: #FFFFFF; color: #14181A; } .pg-kn--ljus:hover { background: var(--dim3); }
+.pg-kn--linje { border: 1px solid #FFFFFF; color: #FFFFFF; } .pg-kn--linje:hover { background: #FFFFFF; color: #14181A; }
+
+/* 1. Sidhuvud */
+.pg-hero { position: relative; isolation: isolate; background: var(--k); color: #FFFFFF; padding: 102px 0 64px; }
+.pg-hero img, .pg-slut img { z-index: -2; object-fit: cover; object-position: 50% 58%; }
+.pg-hero::after, .pg-slut::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(16, 20, 22, .78) 0%, rgba(16, 20, 22, .52) 34%, rgba(16, 20, 22, .88) 100%); }
+.pg-vag { font-size: 15px; line-height: 20px; } .pg-vag i { font-style: normal; margin: 0 7px; } .pg-vag a, .pg-skribent a { text-decoration: underline; text-underline-offset: 3px; }
+.pg-hero h1 { font-size: clamp(62px, 10.3vw, 148px); line-height: 0.9; letter-spacing: -0.07em; margin: clamp(76px, 10vw, 146px) 0 44px; }
+.pg-hero__rad { display: grid; gap: 40px 64px; }
+.pg-etikett { font-weight: 600; font-size: 19px; }
+.pg-hero__text { font-size: 23px; line-height: 1.45; letter-spacing: -0.015em; margin-top: 18px !important; }
+.pg-knappar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.pg-skribent { font-size: 15px; margin-top: 22px !important; }
+.pg-fakta { border-top: 2px solid #FFFFFF; align-self: start; }
+.pg-fakta > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .42); }
+.pg-fakta dt { font-weight: 600; } .pg-fakta dd { margin: 0; }
+.pg-hopp { border-bottom: 1px solid var(--linje); display: none; }
+.pg-hopp ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 18px; font-size: 15px; }
+.pg-hopp a { display: block; padding: 18px 0; color: var(--mut); text-underline-offset: 6px; } .pg-hopp a:hover { color: var(--k); text-decoration: underline; }
+
+/* 2. Tre ord */
+.pg-ord { background: var(--dim1); padding-block: 88px; }
+.pg-ord h2 { font-size: clamp(56px, 4.6vw, 66px); line-height: 0.95; letter-spacing: -0.06em; margin-bottom: 18px; }
+.pg-ord p { max-width: 21em; color: var(--mut); }
+
+/* 3. Känner du igen dig, och exempel */
+.pg-igen { padding-block: clamp(80px, 8.4vw, 120px); }
+.pg-igen ul { display: grid; gap: 36px 80px; margin: clamp(40px, 4.6vw, 64px) 0 0; font-size: clamp(27px, 2.5vw, 36px); line-height: 1.16; font-weight: 500; letter-spacing: -0.04em; }
+.pg-igen li { max-width: 16.5em; }
+.pg-igen__slut { margin-top: clamp(40px, 4.6vw, 64px) !important; font-size: 21px; line-height: 1.5; color: var(--mut); max-width: 34em; }
+.pg-exempel { background: var(--dim3); padding-block: 60px; }
+.pg-exempel .pg-in { display: grid; gap: 10px 40px; } .pg-exempel b { font-weight: 600; padding-top: 6px; }
+.pg-exempel p { font-size: clamp(21px, 2vw, 28px); line-height: 1.38; letter-spacing: -0.025em; }
+
+/* 4. Varför, med figuren från kant till kant */
+.pg-varfor { background: var(--k); color: #FFFFFF; padding-block: clamp(80px, 7.8vw, 112px); }
+.pg-varfor__topp { text-align: center; } .pg-varfor__topp h2 { max-width: 13em; margin-inline: auto; } .pg-varfor__topp p { font-size: 21px; line-height: 1.5; max-width: 33em; margin: 24px auto 0; color: var(--pajord); }
+.pg-modell { display: grid; margin-top: 64px; text-align: center; }
+.pg-modell > div { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 36px 20px; font-size: 19px; line-height: 1.4; }
+.pg-modell b { font-weight: 600; font-size: clamp(38px, 3.5vw, 50px); line-height: 1; letter-spacing: -0.05em; }
+.pg-modell > :nth-child(1) { background: var(--k2); } .pg-modell > :nth-child(2) { background: #FFFFFF; color: var(--k); } .pg-modell > :nth-child(3) { background: var(--mut); }
+.pg-varfor figcaption { font-size: 16px; line-height: 1.5; color: var(--pajord); margin-top: 32px; text-align: center; }
+.pg-roller { margin-top: 72px; } .pg-roller h3 { font-size: 26px; line-height: 1.15; letter-spacing: -0.035em; margin-bottom: 10px; } .pg-roller p { color: var(--pajord); }
+.pg-ul { padding-block: 44px; } .pg-ul .pg-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 40px; }
+.pg-ul h2 { font-size: 21px; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 4px; } .pg-ul p { max-width: 36em; color: var(--mut); }
+
+/* 5. För vem */
+.pg-vem { background: var(--dim1); }
+.pg-vem .pg-in { display: grid; gap: 56px 88px; padding-block: clamp(80px, 8vw, 112px); }
+.pg-vem__text h3 { font-size: clamp(27px, 2.4vw, 34px); line-height: 1.1; letter-spacing: -0.045em; margin: 38px 0 6px; } .pg-vem__text h3 + p { color: var(--mut); max-width: 30em; }
+.pg-vanta { background: var(--k2); color: #FFFFFF; padding: clamp(28px, 3.4vw, 48px); align-self: end; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.pg-vanta h3 { font-size: 32px; line-height: 1.05; letter-spacing: -0.045em; } .pg-vanta .pg-kn { margin-top: 8px; }
+
+/* 6. Områden som plattor */
+.pg-omraden { padding-top: clamp(80px, 8vw, 112px); }
+.pg-plattor { display: grid; margin-top: 56px; }
+.pg-plattor > div { padding: 40px 20px 44px; } .pg-plattor h3 { font-size: clamp(36px, 4vw, 58px); line-height: 1; letter-spacing: -0.055em; margin-bottom: 14px; } .pg-plattor p { font-size: 20px; line-height: 1.45; max-width: 24em; }
+.pg-plattor > :nth-child(1) { background: var(--k); color: #FFFFFF; } .pg-plattor > :nth-child(2) { background: var(--dim2); } .pg-plattor > :nth-child(3) { background: var(--dim1); } .pg-plattor > :nth-child(4) { background: var(--mut); color: #FFFFFF; }
+
+/* 7. Nytta och studien */
+.pg-nytta { background: var(--dim3); padding-block: clamp(80px, 8vw, 112px); }
+.pg-nytta .pg-in { display: grid; gap: 56px 80px; } .pg-nytta .pg-ingress { color: var(--k); }
+.pg-nytta ul { margin: 28px 0; font-size: 21px; line-height: 1.4; } .pg-nytta li { position: relative; padding: 9px 0 9px 36px; }
+.pg-nytta li::before { content: ""; position: absolute; left: 3px; top: 15px; width: 8px; height: 15px; border: solid var(--k); border-width: 0 3px 3px 0; transform: rotate(42deg); }
+.pg-studie { background: #FFFFFF; padding: clamp(28px, 3.4vw, 48px); align-self: start; } .pg-studie h3 { font-size: 21px; letter-spacing: -0.02em; }
+.pg-studie dl { margin: 24px 0; display: grid; gap: 22px; } .pg-studie dl > div { display: flex; flex-direction: column-reverse; } .pg-studie dd { margin: 0; font-weight: 600; font-size: clamp(72px, 7.6vw, 108px); line-height: 0.9; letter-spacing: -0.07em; font-variant-numeric: tabular-nums; } .pg-studie dt { margin-top: 8px; }
+.pg-studie .pg-lank { margin-top: 10px; }
+
+/* 8. Det du undrar */
+.pg-undrar { display: grid; }
+.pg-undrar__bild { position: relative; min-height: 280px; } .pg-undrar__bild img { object-fit: cover; object-position: 60% 60%; filter: saturate(.5) brightness(.72) contrast(1.05); }
+.pg-undrar__text { padding: 64px 20px 80px; } .pg-undrar__text .pg-h2 { font-size: clamp(38px, 4vw, 58px); line-height: 1; }
+.pg-undrar__text > div { margin-top: 44px; } .pg-undrar__text h3 { font-size: 26px; line-height: 1.2; letter-spacing: -0.03em; margin-bottom: 10px; } .pg-undrar__text > div p { color: var(--mut); } .pg-undrar__text > div p + p { margin-top: 10px; } .pg-undrar__text strong { font-weight: 600; color: var(--k); }
+
+/* 9. Vem står bakom */
+.pg-bakom { background: var(--dim1); padding-block: clamp(80px, 8vw, 112px); }
+.pg-bakom ol { list-style: none; padding: 0; margin: 64px 0 !important; } .pg-bakom li { max-width: 18em; }
+.pg-bakom b { display: block; font-weight: 600; font-size: clamp(72px, 8vw, 116px); line-height: 0.9; letter-spacing: -0.075em; margin-bottom: 16px; font-variant-numeric: tabular-nums; }
+.pg-bakom__vi { max-width: 38em; } .pg-bakom__vi a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+/* 10. Blad att fylla i */
+.pg-infor { background: var(--dim3); padding: clamp(56px, 7.2vw, 104px) 20px; }
+.pg-blad { background: #FFFFFF; max-width: 820px; margin-inline: auto; padding: clamp(26px, 4.6vw, 64px); font-size: 20px; line-height: 1.45; }
+.pg-blad h2 { font-size: clamp(32px, 3.2vw, 46px); line-height: 1.05; letter-spacing: -0.045em; margin-bottom: 20px; }
+.pg-blad label { display: flex; gap: 14px; align-items: flex-start; padding: 10px 0; cursor: pointer; } .pg-blad input { width: 24px; height: 24px; margin: 2px 0 0; flex: 0 0 24px; accent-color: var(--k); } .pg-blad p { margin-top: 20px; color: var(--mut); }
+
+/* 11. Vanliga frågor */
+.pg-fragor { padding-block: clamp(80px, 8vw, 112px); } .pg-fragor .pg-in > div { max-width: 900px; margin: 44px auto 0; border-top: 1px solid var(--k); } .pg-fragor .pg-h2 { text-align: center; }
+.pg-fragor details { border-bottom: 1px solid var(--linje); } .pg-fragor summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; padding: 22px 0; font-weight: 600; font-size: 23px; line-height: 1.25; letter-spacing: -0.03em; } .pg-fragor summary::-webkit-details-marker { display: none; }
+.pg-fragor summary::after { content: "+"; font-weight: 400; font-size: 30px; line-height: 0.95; } .pg-fragor details[open] summary::after { content: "\2212"; } .pg-fragor details p { padding: 0 48px 26px 0; color: var(--mut); max-width: 42em; }
+
+/* 12. En fråga att ta med sig */
+.pg-korthet { background: var(--k2); color: #FFFFFF; padding-block: clamp(80px, 8vw, 112px) 72px; }
+.pg-korthet h2 { font-size: 19px; line-height: 1.4; } .pg-korthet h2 + p { font-size: clamp(38px, 5.4vw, 80px); line-height: 1; font-weight: 500; letter-spacing: -0.055em; margin-top: 20px; max-width: 14.5em; }
+.pg-korthet h3 { font-size: 19px; margin: 80px 0 14px; } .pg-korthet ul { gap: 14px 40px; color: var(--pajord); }
+
+/* 13. Webinar */
+.pg-prata { background: var(--dim2); padding-block: clamp(80px, 8vw, 104px); } .pg-prata .pg-in { display: grid; gap: 44px 80px; } .pg-prata .pg-h2 { font-size: clamp(38px, 4.2vw, 60px); line-height: 1; } .pg-prata .pg-ingress + p { margin-top: 14px; }
+.pg-form { background: #FFFFFF; padding: clamp(24px, 3vw, 40px); align-self: start; } .pg-form .field label { text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 600; color: var(--k); } .pg-form .btn { border-radius: 4px; min-height: 54px; font-size: 18px; } .pg-form .field input { border-radius: 4px; border-color: #7E898C; }
+
+/* 14. Källor */
+.pg-kallor { padding-block: 72px; font-size: 16px; line-height: 1.55; } .pg-kallor .pg-in { display: grid; gap: 40px 56px; } .pg-kallor h2 { font-size: 19px; letter-spacing: -0.02em; margin-bottom: 10px; } .pg-kallor li + li { margin-top: 10px; } .pg-kallor a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+
+/* 15. Avslutning */
+.pg-slut { position: relative; isolation: isolate; background: var(--k); color: #FFFFFF; padding-block: clamp(88px, 9.6vw, 140px) 40px; }
+.pg-slut h2 { font-size: clamp(52px, 7.6vw, 110px); line-height: 0.92; letter-spacing: -0.065em; }
+.pg-slut ul { display: grid; gap: 36px 40px; margin-top: 56px; } .pg-slut li { display: flex; flex-direction: column; align-items: flex-start; } .pg-slut b { font-weight: 600; font-size: 26px; letter-spacing: -0.03em; } .pg-slut .pg-kn { margin-top: 18px; }
+.pg-foto { margin-top: 88px !important; font-size: 14px; color: var(--pajord); } .pg-foto a { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (min-width: 900px) {
+  .pg-tre { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pg-hero__rad { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pg-fakta > div { grid-template-columns: 150px minmax(0, 1fr); }
+  .pg-in { padding-inline: max(32px, calc((100% - 1136px) / 2)); }
+  .pg-igen ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 80px; }
+  .pg-exempel .pg-in { grid-template-columns: 180px minmax(0, 1fr); }
+  .pg-modell { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); min-height: 370px; margin-block: 100px 72px; } .pg-modell > div { padding: 40px 28px; } .pg-modell > :nth-child(2) { margin-block: -36px; }
+  .pg-varfor figcaption { padding-inline: max(32px, calc((100% - 720px) / 2)); }
+  .pg-vem .pg-in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .pg-plattor { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pg-plattor > div { min-height: 280px; padding: 56px 56px 60px max(32px, calc((100vw - 1136px) / 2)); display: flex; flex-direction: column; justify-content: flex-end; } .pg-plattor > :nth-child(even) { padding-inline: 56px max(32px, calc((100vw - 1136px) / 2)); }
+  .pg-nytta .pg-in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .pg-undrar { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pg-undrar__bild { min-height: 0; } .pg-undrar__text { padding: 104px max(32px, calc((100vw - 1136px) / 2)) 108px 72px; }
+  .pg-prata .pg-in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .pg-kallor .pg-in { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); }
+  .pg-slut ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1180px) { .pg-hopp { display: block; } }
+@media (max-width: 899px) { .pg-hero h1 { letter-spacing: -0.065em; margin-bottom: 36px; } .pg-undrar__text { max-width: 720px; } }
+@media (prefers-reduced-motion: reduce) { .pg-kn { transition: none; } }
+
+/* Sidhuvudet ligger på bilden */
+.hd2--bild { position: absolute; inset: 0 0 auto; background: transparent; border-bottom: 0; color: #FFFFFF; }
+.hd2--bild .hd2__nav a[aria-current="page"] { border-bottom-color: #FFFFFF; }
+.hd2--bild .knapp--mork { background: #FFFFFF; color: #14181A; border-radius: 4px; } .hd2--bild .knapp--mork:hover { color: #14181A; }
+.hd2--bild .hd2__tg { color: #FFFFFF; border-color: #FFFFFF; border-radius: 4px; }
+.hd2--bild .hd2__mob.is-open { background: #14181A; border-top-color: rgba(255, 255, 255, .3); }
+.hd2--bild .logo2__linje { background: #E2C58E; }
