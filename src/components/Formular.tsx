@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-export type FormTyp = "boka" | "intresse" | "bevaka" | "ring" | "nyhetsbrev" | "foretag" | "kommun" | "omdome" | "webinar";
+export type FormTyp = "boka" | "intresse" | "bevaka" | "ring" | "nyhetsbrev" | "foretag" | "kommun" | "omdome" | "webinar" | "ul";
 
 type Props = {
   typ: FormTyp;
@@ -76,7 +76,7 @@ export function Formular({ typ, kurs, knapp, not, tack, kompakt }: Props) {
         <div className="field"><label htmlFor={`${typ}-org`}>Organisation</label><input id={`${typ}-org`} name="organisation" autoComplete="organization" /></div>
       )}
 
-      <div className={typ === "webinar" ? "field" : "form__row"}>
+      <div className={typ === "webinar" || typ === "ul" ? "field" : "form__row"}>
         <div className="field"><label htmlFor={`${typ}-epost`}>E-post</label><input id={`${typ}-epost`} type="email" name="epost" autoComplete="email" required /></div>
         {beh && (
           <div className="field"><label htmlFor={`${typ}-tel`}>Mobil</label><input id={`${typ}-tel`} type="tel" name="telefon" autoComplete="tel" required={typ === "ring"} /></div>
@@ -93,6 +93,13 @@ export function Formular({ typ, kurs, knapp, not, tack, kompakt }: Props) {
         <label className="kryss" style={{ color: "var(--ink-70)" }}>
           <input type="checkbox" name="vill_nyhetsbrev" value="ja" />
           <span>Skicka mig också UGL-brevet med kommande kursveckor. Jag kan avsluta när jag vill.</span>
+        </label>
+      )}
+
+      {typ === "ul" && (
+        <label className="kryss" style={{ color: "var(--ink-70)" }}>
+          <input type="checkbox" name="vill_ul_besked" value="ja" defaultChecked={false} />
+          <span>Meddela mig när det finns UL-kurser att boka.</span>
         </label>
       )}
 
@@ -124,9 +131,9 @@ export function Formular({ typ, kurs, knapp, not, tack, kompakt }: Props) {
         </>
       )}
 
-      {(typ === "ring" || typ === "foretag" || typ === "kommun") && (
+      {(typ === "ring" || typ === "foretag" || typ === "kommun" || typ === "ul") && (
         <div className="field">
-          <label htmlFor={`${typ}-medd`}>{typ === "kommun" ? "Kort om orten och läget (valfritt)" : typ === "foretag" ? "Något mer vi bör veta (valfritt)" : "Vad gäller det? (valfritt)"}</label>
+          <label htmlFor={`${typ}-medd`}>{typ === "kommun" ? "Kort om orten och läget (valfritt)" : typ === "foretag" ? "Något mer vi bör veta (valfritt)" : typ === "ul" ? "Vad vill du veta? (valfritt)" : "Vad gäller det? (valfritt)"}</label>
           <textarea id={`${typ}-medd`} name="meddelande" />
         </div>
       )}

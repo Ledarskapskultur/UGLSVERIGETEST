@@ -26,6 +26,15 @@ export default function Kontakt() {
           <div className="card"><Formular typ="ring" knapp="Ring mig" not="Vi ringer inom en arbetsdag, på det nummer du anger." tack="Tack. Vi ringer dig inom en arbetsdag." /></div>
         </div>
       </section>
+      <section className="section" style={{ paddingTop: 0, scrollMarginTop: 100 }} id="ul">
+        <div className="container split">
+          <div>
+            <h2 className="h2">Intresserad av UL?</h2>
+            <p className="muted">Utvecklande ledarskap (UL) är Försvarshögskolans kurs för dig som vill arbeta vidare med ditt eget sätt att leda. Lämna din mejladress så berättar vi mer.</p>
+          </div>
+          <div className="card"><Formular typ="ul" knapp="Berätta mer om UL" not="Vi hör av oss inom två arbetsdagar. Uppgifterna används bara för det här ärendet." /></div>
+        </div>
+      </section>
       <section className="section" style={{ paddingTop: 0 }} id="nyhetsbrev">
         <div className="container">
           <div className="panel split">
