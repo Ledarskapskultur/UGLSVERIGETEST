@@ -120,7 +120,7 @@ export default function VadArUgl() {
           <div className="pg-hero__rad">
             <div>
               <p className="pg-etikett">Utveckling av grupp och ledare</p>
-              <p className="pg-hero__text">En utbildning från Försvarshögskolan om hur människor påverkar varandra i grupp.</p>
+              <p className="pg-hero__text">UGL står för Utveckling av grupp och ledare. Det är en utbildning från Försvarshögskolan om hur människor påverkar varandra i grupp. Syftet är att du ska bli effektivare som gruppmedlem, medarbetare och ledare.</p>
               <div className="pg-knappar">
                 <Link href="/kurser" className="pg-kn pg-kn--ljus">Se kursveckorna</Link>
                 <a href="#prata" className="pg-kn pg-kn--linje">Prata med en handledare</a>
