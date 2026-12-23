@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 const INNEHALL: [string, string][] = [
-  ["kanner-igen", "Känner du igen dig?"],
+  ["nar-det-fungerar", "När det fungerar"],
   ["varfor", "Varför UGL"],
   ["for-vem", "För vem"],
   ["omraden", "Områden"],
@@ -42,12 +42,11 @@ const INNEHALL: [string, string][] = [
   ["fragor", "Vanliga frågor"],
 ];
 
-const KANNER_IGEN = [
-  "På mötet pratar samma två personer. Resten tystnar.",
-  "Du har en åsikt, men säger den först efteråt i korridoren.",
-  "En konflikt ligger kvar i gruppen. Alla vet om den, men ingen tar upp den.",
-  "Du har blivit chef över dina tidigare kollegor.",
-  "Gruppen trivs ihop, men kommer inte vidare.",
+const FUNGERAR = [
+  "Alla kommer till tals, även den som vill tänka först.",
+  "Ni kan vara oense och ändå arbeta bra ihop.",
+  "Det går att säga att man inte förstår.",
+  "Ansvaret delas, och var och en vet sitt.",
 ];
 
 const UNDRAR: { fraga: string; svar: string[]; slut: string }[] = [
@@ -152,19 +151,19 @@ export default function VadArUgl() {
         </div>
       </section>
 
-      <section className="pg-igen" id="kanner-igen">
+      <section className="pg-igen" id="nar-det-fungerar">
         <div className="pg-in">
-          <h2 className="pg-h2">Känner du igen dig?</h2>
-          <p className="pg-ingress">Skälet att gå UGL är ofta vardagligt. Något i samarbetet fungerar inte som du vill.</p>
-          <ul>{KANNER_IGEN.map((t) => <li key={t}>{t}</li>)}</ul>
-          <p className="pg-igen__slut">Då räcker det sällan med en ny agenda eller ett nytt verktyg. Det handlar om hur människor påverkar varandra, och det går att bli bättre på.</p>
+          <h2 className="pg-h2">När en grupp fungerar</h2>
+          <p className="pg-ingress">Många har någon gång varit med i en grupp där samarbetet var lätt. Det märks i det lilla.</p>
+          <ul>{FUNGERAR.map((t) => <li key={t}>{t}</li>)}</ul>
+          <p className="pg-igen__slut">Sådana grupper formas av hur människorna i dem möter varandra. Det går att förstå och att öva på, och det är vad UGL handlar om.</p>
         </div>
       </section>
 
       <aside className="pg-exempel">
         <div className="pg-in">
           <b>Exempel</b>
-          <p>Sara leder ett projekt med sju personer. Mötena är trevliga, men besluten görs om veckan efter. Hon har provat tydligare agendor och fler avstämningar. Det hon egentligen undrar är varför ingen säger vad de tycker medan alla sitter i rummet, och vad hon själv gör som bidrar till det.</p>
+          <p>Sara leder ett projekt med sju personer. På ett möte väntar hon med sin egen åsikt och frågar de andra först. Två som brukar vara tysta berättar vad de har sett. Det är samma grupp och samma fråga, men ett annat samtal. Det började med att en person gjorde något annorlunda.</p>
         </div>
       </aside>
 
